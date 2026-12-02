@@ -1,0 +1,28 @@
+rules:
+  - id: mediturno.sqlite-fstring-query
+    message: No interpoles datos en SQL; usa parámetros enlazados (CWE-89).
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-89"
+      category: security
+    patterns:
+      - pattern: $DB.execute(f"...{$VALUE}...")
+
+  - id: mediturno.md5-password
+    message: MD5 no es adecuado para almacenar contraseñas; usa scrypt o Argon2 (CWE-327).
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-327"
+      category: security
+    pattern: hashlib.md5(...)
+
+  - id: mediturno.untrusted-requests-get
+    message: La URL controlada por el usuario permite SSRF; valida destino y esquema (CWE-918).
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-918"
+      category: security
+    pattern: requests.get($URL, ...)

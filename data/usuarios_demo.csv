@@ -1,0 +1,4 @@
+email,contrasena,rol
+paciente1@mediturno.local,ClaveSegura123!,patient
+medico1@mediturno.local,ClaveMedico123!,doctor
+admin@mediturno.local,AdminDemo123!,admin

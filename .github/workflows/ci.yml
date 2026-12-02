@@ -1,0 +1,136 @@
+name: CI seguridad MediTurno
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "feature/**", "fix/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build de aplicación e imagen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - run: python -m compileall -q app tools
+      - run: docker build --tag med-turno:ci .
+
+  tests:
+    name: Pruebas funcionales y suite de seguridad (Andy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+
+  semgrep:
+    name: Semgrep y SARIF
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install semgrep
+      - run: semgrep --test semgrep-rules/
+      - run: python tools/check_nosemgrep.py
+      - name: Analizar código y guardar SARIF
+        run: semgrep scan --config semgrep-rules/ --config p/python --sarif --output semgrep.sarif --metrics=off .
+      - name: Aplicar umbral del quality gate
+        run: python tools/quality_gate.py semgrep.sarif
+      - name: Publicar hallazgos en Security / Code scanning
+        if: always() && hashFiles('semgrep.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+      - name: Resumen de hallazgos
+        if: always() && hashFiles('semgrep.sarif') != ''
+        run: python tools/sarif_summary.py semgrep.sarif >> "$GITHUB_STEP_SUMMARY"
+
+  gitleaks:
+    name: Detección de secretos (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  dependency-review:
+    name: Revisión de dependencias
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+
+  training-recommender:
+    name: Recomendador de capacitación (Elkin)
+    if: github.event_name == 'pull_request'
+    needs: [semgrep]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: semgrep scan --config semgrep-rules/ --config p/python --sarif --output semgrep.sarif --metrics=off .
+      - name: Generar recomendaciones de Elkin
+        run: python training/recomendar.py semgrep.sarif --output recomendacion.md
+      - name: Comentar recomendaciones en el PR
+        uses: peter-evans/create-or-update-comment@v4
+        with:
+          issue-number: ${{ github.event.pull_request.number }}
+          body-path: recomendacion.md
+
+  quality-gate:
+    name: Quality gate requerido
+    if: always()
+    needs: [build, tests, semgrep, gitleaks, dependency-review, training-recommender]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bloquear si una verificación requerida falla o se omite
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          results = json.loads(os.environ['RESULTS'])
+          allowed = {'success', 'skipped'}
+          failures = [name for name, job in results.items()
+                      if job['result'] not in allowed or
+                      (name in {'build', 'tests', 'semgrep', 'gitleaks'} and job['result'] != 'success')]
+          if failures:
+              print('Quality gate bloqueado; revisar: ' + ', '.join(failures))
+              sys.exit(1)
+          print('Quality gate aprobado: verificaciones obligatorias exitosas.')
+          PY

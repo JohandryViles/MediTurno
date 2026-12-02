@@ -22,6 +22,6 @@ repos:
     hooks:
       - id: semgrep
         name: semgrep-security-scan
-        entry: python -c "import os, shutil, subprocess, sys; cfg = 'semgrep-rules/' if os.path.isdir('semgrep-rules') else 'p/python'; cmd = ['semgrep', '--config', cfg, '--error', '--exclude', 'semgrep-rules/unsafe-sql_test.py']; sys.exit(subprocess.call(cmd) if shutil.which('semgrep') else (print('[AVISO] Semgrep no disponible en Windows nativo; se ejecutará obligatoriamente en Linux/CI.') or 0))"
+        entry: python -c "import os, shutil, subprocess, sys; cfg = 'semgrep-rules/' if os.path.isdir('semgrep-rules') else 'p/python'; cmd = ['semgrep', '--config', cfg, '--error', '--exclude', 'semgrep-rules/unsafe-sql.py']; sys.exit(subprocess.call(cmd) if shutil.which('semgrep') else (print('[AVISO] Semgrep no disponible en Windows nativo; se ejecutará obligatoriamente en Linux/CI.') or 0))"
         language: system
         pass_filenames: false

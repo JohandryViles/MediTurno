@@ -70,7 +70,7 @@ La columna «Antes» corresponde al baseline de laboratorio intencionalmente vul
 
 **Resultado de la suite de abuso:** en el snapshot vulnerable, `pytest -q tests/security` dio 10 fallos; en `fix/alejo-secure-cicd`, los 10 casos pasan. El bloqueo de login está aislado por test para que no afecte a otros casos.
 
-Evidencia ejecutable de reglas: los casos `# ruleid:` y `# ok:` están en `semgrep-rules/unsafe-sql_test.py` y se validan con `semgrep --test semgrep-rules/`. El SARIF de CI proporciona regla, CWE, severidad y ubicación para sustituir las referencias de baseline por líneas exactas.
+Evidencia ejecutable de reglas: los casos `# ruleid:` y `# ok:` están en `semgrep-rules/unsafe-sql.py` y se validan con `semgrep --test semgrep-rules/`. El SARIF de CI proporciona regla, CWE, severidad y ubicación para sustituir las referencias de baseline por líneas exactas.
 
 ## Anexo técnico: replicación
 

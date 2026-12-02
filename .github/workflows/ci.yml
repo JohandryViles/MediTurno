@@ -52,7 +52,7 @@ jobs:
       - run: semgrep --test semgrep-rules/
       - run: python tools/check_nosemgrep.py
       - name: Analizar código y guardar SARIF
-        run: semgrep scan --config semgrep-rules/ --config p/python --exclude semgrep-rules/unsafe-sql_test.py --sarif --output semgrep.sarif --metrics=off .
+        run: semgrep scan --config semgrep-rules/ --config p/python --exclude semgrep-rules/unsafe-sql.py --sarif --output semgrep.sarif --metrics=off --error .
       - name: Aplicar umbral del quality gate
         run: python tools/quality_gate.py semgrep.sarif
       - name: Publicar hallazgos en Security / Code scanning
@@ -78,7 +78,7 @@ jobs:
 
   dependency-review:
     name: Revisión de dependencias
-    if: github.event_name == 'pull_request'
+    if: always() && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -103,7 +103,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: semgrep scan --config semgrep-rules/ --config p/python --exclude semgrep-rules/unsafe-sql_test.py --sarif --output semgrep.sarif --metrics=off .
+      - run: semgrep scan --config semgrep-rules/ --config p/python --exclude semgrep-rules/unsafe-sql.py --sarif --output semgrep.sarif --metrics=off .
       - name: Generar recomendaciones de Elkin
         shell: bash
         run: |

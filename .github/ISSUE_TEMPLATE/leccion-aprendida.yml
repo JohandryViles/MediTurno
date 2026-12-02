@@ -1,0 +1,49 @@
+name: Registro de Lección Aprendida
+description: Documentar un hallazgo de seguridad, incidente o mejora en el ciclo SDLC de MediTurno.
+title: "[Lección] "
+labels: ["leccion-aprendida", "seguridad"]
+body:
+  - type: dropdown
+    id: fase_sdlc
+    attributes:
+      label: Fase del SDLC donde debió detectarse
+      description: Selecciona la fase más temprana donde pudo prevenirse este fallo.
+      options:
+        - Requisitos y Diseño
+        - Desarrollo (Codificación)
+        - Pruebas y Verificación (CI/CD)
+        - Despliegue y Producción
+    validations:
+      required: true
+
+  - type: input
+    id: id_leccion
+    attributes:
+      label: ID de Lección
+      placeholder: "Ej. LA-011"
+    validations:
+      required: true
+
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Qué ocurrió (Contexto y hallazgo)
+      description: Describe la vulnerabilidad, mala práctica o incidente detectado.
+    validations:
+      required: true
+
+  - type: textarea
+    id: causa_raiz
+    attributes:
+      label: Causa raíz
+      description: ¿Por qué ocurrió? (Falta de validación, ausencia de regla SAST, etc.)
+    validations:
+      required: true
+
+  - type: textarea
+    id: accion_preventiva
+    attributes:
+      label: Acción preventiva implementada (Shift-Left)
+      description: ¿Qué regla de Semgrep, hook, test o estándar se creó para que no se repita?
+    validations:
+      required: true

@@ -1,0 +1,4 @@
+# Resultados locales de kpis.py: dependen del momento y de la API, no se versionan.
+salida/kpis.json
+salida/kpis.csv
+salida/kpis.md

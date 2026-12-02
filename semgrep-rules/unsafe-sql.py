@@ -3,13 +3,13 @@ import logging
 import requests
 
 
-def vulnerable(db, value, url):
+def vulnerable(db, value, user_url):
     # ruleid: mediturno.sqlite-fstring-query
     db.execute(f"SELECT * FROM patients WHERE name = '{value}'")
     # ruleid: mediturno.md5-password
     digest = hashlib.md5(value.encode()).hexdigest()
     # ruleid: mediturno.untrusted-requests-get
-    requests.get(url)
+    requests.get(user_url)
     # ruleid: mediturno.reflected-html-concatenation
     return "<p>" + value
 

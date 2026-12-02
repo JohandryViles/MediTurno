@@ -1,0 +1,746 @@
+{
+  "metadatos": {
+    "organizacion": "Clínica MediTurno (caso ficticio)",
+    "aplicacion": "MediTurno (agenda de citas web)",
+    "version_samm": "2.2 (OWASP SAMM Toolbox v2.2.0)",
+    "fecha_evaluacion": "2026-12-02",
+    "evaluador": "Johandry (OWASP SAMM y métricas)",
+    "participantes": [
+      "Alejo (CI/CD, Semgrep, Docker)",
+      "Andy (Shift-Left, pruebas de seguridad, lecciones aprendidas)",
+      "Elkin (capacitación)",
+      "Johandry (OWASP SAMM y métricas)"
+    ],
+    "alcance": "Una sola aplicación (MediTurno) y un solo equipo de desarrollo de cuatro personas.",
+    "escala": "Cada pregunta vale 0, 0.25, 0.5 o 1, como en la Toolbox oficial. Como el alcance es una sola aplicación, las opciones 'algunas / al menos la mitad / la mayoría de las aplicaciones' se interpretan como la cobertura de los cuatro módulos de MediTurno (registro e inicio de sesión, agenda, panel del médico y panel del administrador) o el grado de implementación de la actividad.",
+    "escenarios": {
+      "actual": "As-is: estado al iniciar el proyecto (semana 0)",
+      "fase1": "Fase 1: fundamentos Shift-Left (semanas 1 a 4)",
+      "fase2": "Fase 2: automatización y medición (semanas 5 a 8)",
+      "objetivo": "To-be: fin de la Fase 3, mejora continua (semanas 9 a 12)"
+    },
+    "practicas_priorizadas": ["G-SM", "G-EG", "I-SB", "I-DM", "V-ST"]
+  },
+  "respuestas": [
+    {
+      "id": "G-SM-A-1-1",
+      "pregunta": "Do you understand the enterprise-wide risk appetite for your applications?",
+      "pregunta_es": "¿Conoce el apetito de riesgo de la organización para sus aplicaciones?",
+      "actual": 0.25, "fase1": 0.25, "fase2": 0.5, "objetivo": 0.5,
+      "justificacion_actual": "El equipo sabe, en términos generales, que MediTurno maneja datos personales y de salud y que una fuga sería grave. Ese apetito de riesgo no está escrito ni aprobado por la dirección de la clínica.",
+      "justificacion_objetivo": "En la Fase 2 el apetito de riesgo propio de la clínica (datos sensibles de salud, LOPDP, disponibilidad de la agenda) queda documentado en la descripción del caso y se usa para priorizar. Cubre riesgos propios de la organización, no oportunidades."
+    },
+    {
+      "id": "G-SM-A-2-1",
+      "pregunta": "Do you have a strategic plan for application security and use it to make decisions?",
+      "pregunta_es": "¿Tiene un plan estratégico de seguridad de aplicaciones y lo usa para tomar decisiones?",
+      "actual": 0, "fase1": 0.25, "fase2": 0.5, "objetivo": 0.5,
+      "justificacion_actual": "No existe un plan de seguridad. Las decisiones se toman sobre la marcha.",
+      "justificacion_objetivo": "La hoja de ruta SAMM de tres fases funciona como plan estratégico. En la Fase 1 ya existe; desde la Fase 2 se consulta antes de las decisiones relevantes (por ejemplo, volver bloqueante el quality gate)."
+    },
+    {
+      "id": "G-SM-A-3-1",
+      "pregunta": "Do you regularly review and update the Strategic Plan for Application Security?",
+      "pregunta_es": "¿Revisa y actualiza con regularidad el plan estratégico de seguridad de aplicaciones?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0.25,
+      "justificacion_actual": "Sin plan no hay nada que revisar.",
+      "justificacion_objetivo": "Al cerrar la Fase 3 se repite la evaluación SAMM y se ajusta la hoja de ruta. Es una revisión puntual (ad hoc), todavía no periódica."
+    },
+    {
+      "id": "G-SM-B-1-1",
+      "pregunta": "Do you use a set of metrics to measure the effectiveness and efficiency of the application security program across applications?",
+      "pregunta_es": "¿Usa un conjunto de métricas para medir la eficacia y la eficiencia del programa de seguridad de aplicaciones?",
+      "actual": 0, "fase1": 0, "fase2": 0.5, "objetivo": 1,
+      "justificacion_actual": "No se mide ningún aspecto del programa de seguridad.",
+      "justificacion_objetivo": "kpis.py mide las tres categorías de SAMM. Fase 2: esfuerzo (% de PRs escaneados) y resultado (MTTR, % de builds bloqueados). Fase 3: se agrega el entorno (KLOC, para normalizar los hallazgos) y cada métrica queda documentada con su definición y frecuencia."
+    },
+    {
+      "id": "G-SM-B-2-1",
+      "pregunta": "Have you defined Key Performance Indicators (KPIs) from available application security metrics?",
+      "pregunta_es": "¿Ha definido indicadores clave (KPI) a partir de las métricas de seguridad disponibles?",
+      "actual": 0, "fase1": 0, "fase2": 0.25, "objetivo": 0.5,
+      "justificacion_actual": "No hay KPI.",
+      "justificacion_objetivo": "Se definen cuatro KPI con meta (% de PRs escaneados ≥ 95 %, MTTR ≤ 7 días, hallazgos/KLOC ≤ 2, % de builds bloqueados ≤ 20 %). En la Fase 2 algunos ya tienen datos reales; en la Fase 3 al menos la mitad de las métricas tiene KPI con meta y responsable."
+    },
+    {
+      "id": "G-SM-B-3-1",
+      "pregunta": "Do you update the Application Security strategy and roadmap based on application security metrics and KPIs?",
+      "pregunta_es": "¿Actualiza la estrategia y la hoja de ruta de seguridad en función de las métricas y los KPI?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0.25,
+      "justificacion_actual": "No aplica: no hay métricas.",
+      "justificacion_objetivo": "En la Fase 3 el reporte semanal del workflow kpis.yml alimenta la reevaluación SAMM y el ajuste de la hoja de ruta, todavía de forma ad hoc."
+    },
+    {
+      "id": "G-PC-A-1-1",
+      "pregunta": "Do you have and apply a common set of policies and standards throughout your organization?",
+      "pregunta_es": "¿Tiene y aplica un conjunto común de políticas y estándares en toda la organización?",
+      "actual": 0, "fase1": 0.25, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "No hay políticas ni estándares de seguridad, solo el stack tecnológico acordado.",
+      "justificacion_objetivo": "Mejora colateral: la plantilla de Pull Request con checklist de seguridad y la Definition of Done con criterios de seguridad (Andy, lección LA-010) son un estándar mínimo para todo cambio. No es una práctica priorizada."
+    },
+    {
+      "id": "G-PC-A-2-1",
+      "pregunta": "Do you publish the organization's policies as test scripts or run-books for easy interpretation by development teams?",
+      "pregunta_es": "¿Publica las políticas como scripts de prueba o guías operativas fáciles de interpretar por los equipos?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No hay políticas que publicar.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada). En un ciclo futuro, las reglas Semgrep propias podrían servir como estándares ejecutables."
+    },
+    {
+      "id": "G-PC-A-3-1",
+      "pregunta": "Do you regularly report on policy and standard compliance, and use that information to guide compliance improvement efforts?",
+      "pregunta_es": "¿Informa con regularidad sobre el cumplimiento de políticas y estándares y usa esa información para mejorar?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No se reporta cumplimiento de políticas.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "G-PC-B-1-1",
+      "pregunta": "Do you have a complete picture of your external compliance obligations?",
+      "pregunta_es": "¿Tiene una visión completa de sus obligaciones externas de cumplimiento?",
+      "actual": 0, "fase1": 0, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "No hay inventario de obligaciones legales ni sectoriales.",
+      "justificacion_objetivo": "La descripción del caso identifica la Ley Orgánica de Protección de Datos Personales (LOPDP) de Ecuador, que trata los datos de salud como sensibles, como la obligación principal. Falta un inventario completo (práctica no priorizada)."
+    },
+    {
+      "id": "G-PC-B-2-1",
+      "pregunta": "Do you have a standard set of security requirements and verification procedures addressing the organization's external compliance obligations?",
+      "pregunta_es": "¿Tiene requisitos de seguridad y procedimientos de verificación estándar para sus obligaciones externas?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No existen.",
+      "justificacion_objetivo": "Sin cambio en este ciclo. Se propone derivar requisitos de la LOPDP en el siguiente ciclo."
+    },
+    {
+      "id": "G-PC-B-3-1",
+      "pregunta": "Do you regularly report on adherence to external compliance obligations and use that information to guide efforts to close compliance gaps?",
+      "pregunta_es": "¿Informa con regularidad sobre el cumplimiento de obligaciones externas y lo usa para cerrar brechas?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No se reporta.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "G-EG-A-1-1",
+      "pregunta": "Do you require employees involved with application development to take SDLC training?",
+      "pregunta_es": "¿Exige capacitación en desarrollo seguro (SDLC) a quienes participan en el desarrollo?",
+      "actual": 0, "fase1": 0.5, "fase2": 1, "objetivo": 1,
+      "justificacion_actual": "No hay capacitación obligatoria. Cada integrante depende de lo visto en clase.",
+      "justificacion_objetivo": "Plan de capacitación de Elkin (training/). Fase 1: sesión de concienciación (OWASP Top 10 y principios de diseño seguro) para parte del equipo. Fase 2: todos la completan y queda registro de asistencia."
+    },
+    {
+      "id": "G-EG-A-2-1",
+      "pregunta": "Is training customized for individual roles such as developers, testers, or security champions?",
+      "pregunta_es": "¿La capacitación se adapta a cada rol (desarrolladores, testers, security champions)?",
+      "actual": 0, "fase1": 0, "fase2": 0.25, "objetivo": 0.5,
+      "justificacion_actual": "No hay contenido por rol.",
+      "justificacion_objetivo": "Fase 2: módulo para desarrolladores (Flask y SQLite seguros). Fase 3: módulos para revisores de PR y para quien mantiene el pipeline (escribir reglas Semgrep y leer reportes SARIF)."
+    },
+    {
+      "id": "G-EG-A-3-1",
+      "pregunta": "Have you implemented a Learning Management System or equivalent to track employee training and certification processes?",
+      "pregunta_es": "¿Tiene un LMS o equivalente para registrar la capacitación y las certificaciones?",
+      "actual": 0, "fase1": 0, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "No se registra quién se capacita.",
+      "justificacion_objetivo": "Un registro versionado de asistencia y evaluaciones en training/ hace las veces de LMS. Alcanza para un equipo de cuatro personas, pero no cubre toda la capacitación."
+    },
+    {
+      "id": "G-EG-B-1-1",
+      "pregunta": "Have you identified a Security Champion for each development team?",
+      "pregunta_es": "¿Ha designado un Security Champion en cada equipo de desarrollo?",
+      "actual": 0, "fase1": 0.5, "fase2": 1, "objetivo": 1,
+      "justificacion_actual": "No hay Security Champion.",
+      "justificacion_objetivo": "Fase 1: se designa un Security Champion que rota en cada fase. Fase 2: el rol tiene tiempo asignado y revisa los PR con la plantilla de seguridad. Como hay un solo equipo, eso cubre a 'todos los equipos'."
+    },
+    {
+      "id": "G-EG-B-2-1",
+      "pregunta": "Does the organization have a Secure Software Center of Excellence (SSCE)?",
+      "pregunta_es": "¿La organización tiene un Centro de Excelencia de Software Seguro (SSCE)?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No existe.",
+      "justificacion_objetivo": "No se busca: un centro de excelencia no es proporcional a una clínica pequeña con un equipo de cuatro personas."
+    },
+    {
+      "id": "G-EG-B-3-1",
+      "pregunta": "Is there a centralized portal where developers and application security professionals from different teams and business units are able to communicate and share information?",
+      "pregunta_es": "¿Hay un portal central donde desarrolladores y especialistas en seguridad comparten información?",
+      "actual": 0, "fase1": 0, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "No hay un espacio común de conocimiento de seguridad.",
+      "justificacion_objetivo": "En la Fase 2 se crea un espacio compartido: la carpeta training/ y los issues con la etiqueta 'leccion-aprendida' en GitHub, donde se publican guías y lecciones."
+    },
+    {
+      "id": "D-TA-A-1-1",
+      "pregunta": "Do you classify applications according to business risk based on a simple and predefined set of questions?",
+      "pregunta_es": "¿Clasifica las aplicaciones según el riesgo de negocio con un cuestionario simple y predefinido?",
+      "actual": 0, "fase1": 0.25, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "No se usa ningún cuestionario de riesgo.",
+      "justificacion_objetivo": "Mejora colateral: la descripción del caso clasifica a MediTurno como de riesgo alto con un cuestionario simple (tipo de datos, exposición e impacto)."
+    },
+    {
+      "id": "D-TA-A-2-1",
+      "pregunta": "Do you use centralized and quantified application risk profiles to evaluate business risk?",
+      "pregunta_es": "¿Usa perfiles de riesgo centralizados y cuantificados para evaluar el riesgo de negocio?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "D-TA-A-3-1",
+      "pregunta": "Do you regularly review and update the risk profiles for your applications?",
+      "pregunta_es": "¿Revisa y actualiza con regularidad los perfiles de riesgo?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "D-TA-B-1-1",
+      "pregunta": "Do you identify and manage architectural design flaws with threat modeling?",
+      "pregunta_es": "¿Identifica y gestiona fallas de diseño con modelado de amenazas?",
+      "actual": 0, "fase1": 0.25, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "No se modelan amenazas.",
+      "justificacion_objetivo": "Mejora colateral: Andy derivó las pruebas de tests/security/ de un análisis STRIDE ligero (IDOR, SQLi, fuerza bruta, fuga de datos en logs, escalada de privilegios)."
+    },
+    {
+      "id": "D-TA-B-2-1",
+      "pregunta": "Do you use a standard methodology, aligned with your application risk levels?",
+      "pregunta_es": "¿Usa una metodología estándar de modelado de amenazas alineada con el nivel de riesgo?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "D-TA-B-3-1",
+      "pregunta": "Do you regularly review and update the threat modeling methodology for your applications?",
+      "pregunta_es": "¿Revisa y actualiza con regularidad la metodología de modelado de amenazas?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "D-SR-A-1-1",
+      "pregunta": "Do project teams specify security requirements during development?",
+      "pregunta_es": "¿Los equipos especifican requisitos de seguridad durante el desarrollo?",
+      "actual": 0, "fase1": 0.25, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "Las historias de usuario solo describen el flujo funcional (lección LA-010).",
+      "justificacion_objetivo": "Mejora colateral: la Definition of Done y el checklist del PR exigen requisitos mínimos (consultas parametrizadas, verificar la propiedad del recurso, validar entradas)."
+    },
+    {
+      "id": "D-SR-A-2-1",
+      "pregunta": "Do you define, structure, and include prioritization in the artifacts of the security requirements gathering process?",
+      "pregunta_es": "¿Define, estructura y prioriza los artefactos del levantamiento de requisitos de seguridad?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "D-SR-A-3-1",
+      "pregunta": "Do you use a standard requirements framework to streamline the elicitation of security requirements?",
+      "pregunta_es": "¿Usa un marco estándar de requisitos para agilizar la obtención de requisitos de seguridad?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo. Se propone OWASP ASVS para el siguiente ciclo."
+    },
+    {
+      "id": "D-SR-B-1-1",
+      "pregunta": "Do stakeholders review vendor collaborations for security requirements and methodology?",
+      "pregunta_es": "¿Se revisan los requisitos y la metodología de seguridad al colaborar con proveedores?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No hay proveedores de desarrollo: el equipo construye todo.",
+      "justificacion_objetivo": "No aplica en este ciclo."
+    },
+    {
+      "id": "D-SR-B-2-1",
+      "pregunta": "Do vendors meet the security responsibilities and quality measures of service level agreements defined by the organization?",
+      "pregunta_es": "¿Los proveedores cumplen las responsabilidades de seguridad y los acuerdos de nivel de servicio?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No hay proveedores de desarrollo.",
+      "justificacion_objetivo": "No aplica en este ciclo."
+    },
+    {
+      "id": "D-SR-B-3-1",
+      "pregunta": "Are vendors aligned with standard security controls and software development tools and processes that the organization utilizes?",
+      "pregunta_es": "¿Los proveedores usan los mismos controles, herramientas y procesos de seguridad que la organización?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No hay proveedores de desarrollo.",
+      "justificacion_objetivo": "No aplica en este ciclo."
+    },
+    {
+      "id": "D-SA-A-1-1",
+      "pregunta": "Do teams use security principles during design?",
+      "pregunta_es": "¿Los equipos aplican principios de seguridad al diseñar?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No hay un checklist de principios de diseño seguro.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada). La capacitación presenta los principios, pero todavía no se aplican como checklist de diseño."
+    },
+    {
+      "id": "D-SA-A-2-1",
+      "pregunta": "Do you use shared security services during design?",
+      "pregunta_es": "¿Usa servicios de seguridad compartidos al diseñar?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "D-SA-A-3-1",
+      "pregunta": "Do you base your design on available reference architectures?",
+      "pregunta_es": "¿Basa el diseño en arquitecturas de referencia?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "D-SA-B-1-1",
+      "pregunta": "Do you evaluate the security quality of important technologies used for development?",
+      "pregunta_es": "¿Evalúa la calidad de seguridad de las tecnologías importantes que usa?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "El stack se eligió por conveniencia académica, sin evaluar su seguridad.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "D-SA-B-2-1",
+      "pregunta": "Do you have a list of recommended technologies for the organization?",
+      "pregunta_es": "¿Tiene una lista de tecnologías recomendadas?",
+      "actual": 0.25, "fase1": 0.25, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "El stack común (Python 3.12, Flask, SQLite, pytest, GitHub Actions, Semgrep y Gitleaks) es una lista de tecnologías acordada, aunque no se eligió con criterios de seguridad documentados ni se revisa con periodicidad.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "D-SA-B-3-1",
+      "pregunta": "Do you enforce the use of recommended technologies within the organization?",
+      "pregunta_es": "¿Hace cumplir el uso de las tecnologías recomendadas?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No se controla.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "I-SB-A-1-1",
+      "pregunta": "Is your full build process formally described?",
+      "pregunta_es": "¿El proceso completo de construcción (build) está descrito formalmente?",
+      "actual": 0.25, "fase1": 0.5, "fase2": 1, "objetivo": 1,
+      "justificacion_actual": "El README explica cómo crear el entorno virtual, instalar dependencias y ejecutar la aplicación, pero el build no está definido formalmente.",
+      "justificacion_objetivo": "Fase 1: ci.yml describe el build como código. Fase 2: el Dockerfile (Alejo) completa una definición reproducible."
+    },
+    {
+      "id": "I-SB-A-2-1",
+      "pregunta": "Is the build process fully automated?",
+      "pregunta_es": "¿El proceso de build está totalmente automatizado?",
+      "actual": 0, "fase1": 0.5, "fase2": 1, "objetivo": 1,
+      "justificacion_actual": "No hay automatización: todo se ejecuta a mano en cada computador.",
+      "justificacion_objetivo": "Fase 1: GitHub Actions instala, prueba y analiza en cada PR. Fase 2: también construye la imagen Docker."
+    },
+    {
+      "id": "I-SB-A-3-1",
+      "pregunta": "Do you enforce automated security checks in your build processes?",
+      "pregunta_es": "¿Exige controles de seguridad automáticos en el build?",
+      "actual": 0, "fase1": 0.5, "fase2": 1, "objetivo": 1,
+      "justificacion_actual": "El build no tiene controles de seguridad.",
+      "justificacion_objetivo": "Fase 1: pre-commit con Gitleaks, Semgrep y Ruff (Andy), y Semgrep en CI en modo informativo. Fase 2: quality gate bloqueante y protección de la rama main: nada se integra si el pipeline falla."
+    },
+    {
+      "id": "I-SB-B-1-1",
+      "pregunta": "Do you have solid knowledge of the dependencies you rely on?",
+      "pregunta_es": "¿Conoce bien las dependencias de las que depende?",
+      "actual": 0.25, "fase1": 0.25, "fase2": 0.5, "objetivo": 0.5,
+      "justificacion_actual": "requirements.txt lista las dependencias directas con rangos de versión, pero no se conocen las transitivas ni sus vulnerabilidades.",
+      "justificacion_objetivo": "Fase 2: se activan el grafo de dependencias y las alertas de Dependabot del repositorio. Es un ajuste de configuración de GitHub y el responsable se acuerda en el equipo."
+    },
+    {
+      "id": "I-SB-B-2-1",
+      "pregunta": "Do you handle third-party dependency risk through a formal process?",
+      "pregunta_es": "¿Gestiona el riesgo de las dependencias de terceros con un proceso formal?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0.25,
+      "justificacion_actual": "No hay un proceso para evaluar el riesgo de terceros.",
+      "justificacion_objetivo": "Fase 3: las alertas de dependencias se revisan en el PR con la misma plantilla de seguridad. Es un proceso inicial."
+    },
+    {
+      "id": "I-SB-B-3-1",
+      "pregunta": "Do you prevent the build of software if it is affected by vulnerabilities in dependencies?",
+      "pregunta_es": "¿Impide el build si hay vulnerabilidades en las dependencias?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "No se busca en este ciclo. Se propone para el siguiente, por ejemplo con pip-audit como paso del quality gate."
+    },
+    {
+      "id": "I-SD-A-1-1",
+      "pregunta": "Do you use repeatable deployment processes?",
+      "pregunta_es": "¿Usa procesos de despliegue repetibles?",
+      "actual": 0, "fase1": 0, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "No hay despliegue: la aplicación se ejecuta con python app.py.",
+      "justificacion_objetivo": "Mejora colateral: el Dockerfile (Alejo) hace repetible el empaquetado. El despliegue a un entorno real queda fuera del alcance académico."
+    },
+    {
+      "id": "I-SD-A-2-1",
+      "pregunta": "Are deployment processes automated and employing security checks?",
+      "pregunta_es": "¿Los despliegues están automatizados e incluyen controles de seguridad?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No hay despliegue automatizado.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "I-SD-A-3-1",
+      "pregunta": "Do you consistently validate the integrity of deployed artifacts?",
+      "pregunta_es": "¿Valida siempre la integridad de los artefactos desplegados?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "I-SD-B-1-1",
+      "pregunta": "Do you limit access to application secrets according to the least privilege principle?",
+      "pregunta_es": "¿Limita el acceso a los secretos de la aplicación según el principio de mínimo privilegio?",
+      "actual": 0, "fase1": 0.25, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "No hay gestión de secretos y existe el riesgo de dejar la SECRET_KEY en el código (lección LA-003).",
+      "justificacion_objetivo": "Mejora colateral: Gitleaks y detect-private-key en pre-commit y en CI impiden subir secretos al repositorio, y los workflows usan el GITHUB_TOKEN con permisos mínimos."
+    },
+    {
+      "id": "I-SD-B-2-1",
+      "pregunta": "Do you inject production secrets into configuration files during deployment?",
+      "pregunta_es": "¿Inyecta los secretos de producción en la configuración durante el despliegue?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No hay despliegue a producción.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "I-SD-B-3-1",
+      "pregunta": "Do you practice proper lifecycle management for application secrets?",
+      "pregunta_es": "¿Gestiona el ciclo de vida de los secretos (rotación, revocación)?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "I-DM-A-1-1",
+      "pregunta": "Do you track all known security defects in accessible locations?",
+      "pregunta_es": "¿Registra todos los defectos de seguridad conocidos en un lugar accesible?",
+      "actual": 0, "fase1": 0.5, "fase2": 1, "objetivo": 1,
+      "justificacion_actual": "Los fallos de seguridad no se registran en ningún lugar accesible.",
+      "justificacion_objetivo": "Fase 1: registro de lecciones aprendidas (docs/lecciones_aprendidas.csv) y plantilla de issue (Andy). Fase 2: lecciones_to_issues.py convierte las lecciones en issues etiquetados, y las alertas de Semgrep quedan centralizadas en Code Scanning."
+    },
+    {
+      "id": "I-DM-A-2-1",
+      "pregunta": "Do you keep an overview of the state of security defects across the organization?",
+      "pregunta_es": "¿Mantiene una visión global del estado de los defectos de seguridad?",
+      "actual": 0, "fase1": 0, "fase2": 0.5, "objetivo": 0.5,
+      "justificacion_actual": "No hay visión del estado de los defectos.",
+      "justificacion_objetivo": "Fase 2: el reporte semanal de kpis.yml resume los hallazgos abiertos y corregidos, y la vista de Code Scanning muestra su estado. Todavía no clasifica por severidad ni por módulo."
+    },
+    {
+      "id": "I-DM-A-3-1",
+      "pregunta": "Do you enforce SLAs for fixing security defects?",
+      "pregunta_es": "¿Hace cumplir acuerdos de nivel de servicio (SLA) para corregir defectos de seguridad?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0.25,
+      "justificacion_actual": "No hay SLA.",
+      "justificacion_objetivo": "Fase 3: se fija un SLA de corrección (MTTR de 7 días o menos) que kpis.py mide, aunque todavía no se hace cumplir de forma automática."
+    },
+    {
+      "id": "I-DM-B-1-1",
+      "pregunta": "Do you use basic metrics about recorded security defects to carry out quick-win improvement activities?",
+      "pregunta_es": "¿Usa métricas básicas de los defectos registrados para lograr mejoras rápidas?",
+      "actual": 0, "fase1": 0, "fase2": 0.5, "objetivo": 1,
+      "justificacion_actual": "No hay métricas de defectos.",
+      "justificacion_objetivo": "Fase 2: el MTTR y los hallazgos por KLOC de cada semana muestran qué reglas o módulos concentran hallazgos. Fase 3: cada reporte genera al menos una mejora rápida (una regla Semgrep, una prueba o un tema de capacitación)."
+    },
+    {
+      "id": "I-DM-B-2-1",
+      "pregunta": "Do you improve your security assurance program upon standardized metrics?",
+      "pregunta_es": "¿Mejora el programa de aseguramiento a partir de métricas estandarizadas?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0.25,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Fase 3: los KPI estandarizados alimentan la reevaluación SAMM, de forma inicial."
+    },
+    {
+      "id": "I-DM-B-3-1",
+      "pregunta": "Do you regularly evaluate the effectiveness of your security metrics so that their input helps drive your security strategy?",
+      "pregunta_es": "¿Evalúa con regularidad la eficacia de sus métricas para orientar la estrategia?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "No se busca en este ciclo: antes hay que acumular historial de métricas."
+    },
+    {
+      "id": "V-AA-A-1-1",
+      "pregunta": "Do you review the application architecture for key security objectives on an ad-hoc basis?",
+      "pregunta_es": "¿Revisa de forma puntual la arquitectura frente a los objetivos de seguridad clave?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No hay revisión de arquitectura.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "V-AA-A-2-1",
+      "pregunta": "Do you regularly review the security mechanisms of your architecture?",
+      "pregunta_es": "¿Revisa con regularidad los mecanismos de seguridad de la arquitectura?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "V-AA-A-3-1",
+      "pregunta": "Do you regularly review the effectiveness of the security controls?",
+      "pregunta_es": "¿Revisa con regularidad la eficacia de los controles de seguridad?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "V-AA-B-1-1",
+      "pregunta": "Do you review the application architecture for mitigations of typical threats on an ad-hoc basis?",
+      "pregunta_es": "¿Revisa de forma puntual si la arquitectura mitiga las amenazas típicas?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "V-AA-B-2-1",
+      "pregunta": "Do you regularly evaluate the threats to your architecture?",
+      "pregunta_es": "¿Evalúa con regularidad las amenazas a la arquitectura?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "V-AA-B-3-1",
+      "pregunta": "Do you regularly update your reference architectures based on architecture assessment findings?",
+      "pregunta_es": "¿Actualiza las arquitecturas de referencia con los hallazgos de las evaluaciones?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No hay arquitecturas de referencia.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "V-RT-A-1-1",
+      "pregunta": "Do you test applications for the correct functioning of standard security controls?",
+      "pregunta_es": "¿Prueba que los controles de seguridad estándar funcionen correctamente?",
+      "actual": 0, "fase1": 0.25, "fase2": 0.5, "objetivo": 1,
+      "justificacion_actual": "No hay pruebas de seguridad.",
+      "justificacion_objetivo": "Mejora colateral de las pruebas de Andy (tests/security/): autenticación, control de acceso por rol, sesión, cabeceras, validación de entradas y logs. Pasan a medida que se implementan los módulos; en la Fase 3 cubren la mayoría de los controles."
+    },
+    {
+      "id": "V-RT-A-2-1",
+      "pregunta": "Do you consistently write and execute test scripts to verify the functionality of security requirements?",
+      "pregunta_es": "¿Escribe y ejecuta siempre pruebas que verifiquen los requisitos de seguridad?",
+      "actual": 0, "fase1": 0, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "La Definition of Done pide agregar pruebas en tests/security/ cuando el cambio lo amerita, pero todavía no hay un requisito por cada prueba."
+    },
+    {
+      "id": "V-RT-A-3-1",
+      "pregunta": "Do you automatically test applications for security regressions?",
+      "pregunta_es": "¿Prueba automáticamente las regresiones de seguridad?",
+      "actual": 0, "fase1": 0.25, "fase2": 0.5, "objetivo": 0.5,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Las pruebas de tests/security/ corren en el pipeline de CI en cada PR."
+    },
+    {
+      "id": "V-RT-B-1-1",
+      "pregunta": "Do you test applications using randomization or fuzzing techniques?",
+      "pregunta_es": "¿Prueba las aplicaciones con técnicas de aleatorización o fuzzing?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "V-RT-B-2-1",
+      "pregunta": "Do you create abuse cases from functional requirements and use them to drive security tests?",
+      "pregunta_es": "¿Crea casos de abuso a partir de los requisitos funcionales y los usa para diseñar pruebas?",
+      "actual": 0, "fase1": 0.25, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Mejora colateral: los casos de abuso del análisis STRIDE de Andy (paciente que ve o cancela la cita de otro, paciente o médico que entra a paneles ajenos) guían las pruebas."
+    },
+    {
+      "id": "V-RT-B-3-1",
+      "pregunta": "Do you perform denial of service and security stress testing?",
+      "pregunta_es": "¿Hace pruebas de denegación de servicio y de estrés?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "V-ST-A-1-1",
+      "pregunta": "Do you scan applications with automated security testing tools?",
+      "pregunta_es": "¿Analiza las aplicaciones con herramientas automáticas de pruebas de seguridad?",
+      "actual": 0, "fase1": 0.5, "fase2": 1, "objetivo": 1,
+      "justificacion_actual": "No se ejecuta ninguna herramienta automática de seguridad.",
+      "justificacion_objetivo": "Fase 1: Semgrep y Gitleaks en pre-commit (Andy) y en CI (Alejo). Fase 2: analizan todo el código en cada PR y publican sus resultados SARIF en Code Scanning."
+    },
+    {
+      "id": "V-ST-A-2-1",
+      "pregunta": "Do you customize the automated security tools to your applications and technology stacks?",
+      "pregunta_es": "¿Adapta las herramientas automáticas a su aplicación y a su stack?",
+      "actual": 0, "fase1": 0, "fase2": 0.5, "objetivo": 0.5,
+      "justificacion_actual": "No hay herramientas que adaptar.",
+      "justificacion_objetivo": "Fase 2: reglas Semgrep propias para Flask y SQLite en semgrep-rules/ (Alejo), derivadas de las lecciones LA-001 y LA-002. Gitleaks sigue con su configuración por defecto, por eso la respuesta es 'al menos la mitad'."
+    },
+    {
+      "id": "V-ST-A-3-1",
+      "pregunta": "Do you integrate automated security testing into the build and deploy process?",
+      "pregunta_es": "¿Integra las pruebas automáticas de seguridad en el build y el despliegue?",
+      "actual": 0, "fase1": 0.5, "fase2": 1, "objetivo": 1,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Fase 1: el análisis corre en el workflow de CI sin bloquear. Fase 2: el quality gate bloquea el pipeline y la protección de main."
+    },
+    {
+      "id": "V-ST-B-1-1",
+      "pregunta": "Do you manually review the security quality of selected high-risk components?",
+      "pregunta_es": "¿Revisa manualmente la seguridad de los componentes de alto riesgo?",
+      "actual": 0, "fase1": 0.25, "fase2": 0.5, "objetivo": 0.5,
+      "justificacion_actual": "No se revisa código manualmente con foco en seguridad.",
+      "justificacion_objetivo": "Otro integrante revisa cada PR con la plantilla de seguridad. Desde la Fase 2 la revisión se enfoca en el inicio de sesión, el control de acceso y la agenda, que son los componentes de mayor riesgo."
+    },
+    {
+      "id": "V-ST-B-2-1",
+      "pregunta": "Do you perform penetration testing for your applications at regular intervals?",
+      "pregunta_es": "¿Hace pruebas de penetración a intervalos regulares?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "No se contempla en este ciclo. Se propone un escaneo DAST (por ejemplo, OWASP ZAP baseline) para el siguiente."
+    },
+    {
+      "id": "V-ST-B-3-1",
+      "pregunta": "Do you use the results of security testing to improve the development lifecycle?",
+      "pregunta_es": "¿Usa los resultados de las pruebas de seguridad para mejorar el ciclo de desarrollo?",
+      "actual": 0, "fase1": 0, "fase2": 0.25, "objetivo": 0.5,
+      "justificacion_actual": "No hay retroalimentación.",
+      "justificacion_objetivo": "Fase 2: los hallazgos alimentan el registro de lecciones de Andy de forma ad hoc. Fase 3: cada hallazgo recurrente genera, como rutina, una regla Semgrep, una prueba o un tema de capacitación."
+    },
+    {
+      "id": "O-IM-A-1-1",
+      "pregunta": "Do you analyze log data for security incidents periodically?",
+      "pregunta_es": "¿Analiza periódicamente los logs en busca de incidentes de seguridad?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "La aplicación no está en producción y no hay monitoreo.",
+      "justificacion_objetivo": "Sin cambio en este ciclo. Se recomienda para el siguiente, cuando haya despliegue."
+    },
+    {
+      "id": "O-IM-A-2-1",
+      "pregunta": "Do you follow a documented process for incident detection?",
+      "pregunta_es": "¿Sigue un proceso documentado de detección de incidentes?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-IM-A-3-1",
+      "pregunta": "Do you review and update the incident detection process regularly?",
+      "pregunta_es": "¿Revisa y actualiza con regularidad el proceso de detección de incidentes?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-IM-B-1-1",
+      "pregunta": "Do you respond to detected incidents?",
+      "pregunta_es": "¿Responde a los incidentes detectados?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No hay incidentes detectados porque no hay operación.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-IM-B-2-1",
+      "pregunta": "Do you use a repeatable process for incident handling?",
+      "pregunta_es": "¿Usa un proceso repetible para manejar incidentes?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-IM-B-3-1",
+      "pregunta": "Do you have a dedicated incident response team available?",
+      "pregunta_es": "¿Cuenta con un equipo dedicado de respuesta a incidentes?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "No es proporcional al tamaño de la clínica en este ciclo."
+    },
+    {
+      "id": "O-EM-A-1-1",
+      "pregunta": "Do you harden configurations for key components of your technology stacks?",
+      "pregunta_es": "¿Endurece (hardening) la configuración de los componentes clave del stack?",
+      "actual": 0, "fase1": 0, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "Flask se usa con su configuración por defecto.",
+      "justificacion_objetivo": "Mejora colateral: las cabeceras de seguridad HTTP y la expiración de sesión (lecciones LA-006 y LA-007) endurecen la configuración de Flask."
+    },
+    {
+      "id": "O-EM-A-2-1",
+      "pregunta": "Do you have hardening baselines for your components?",
+      "pregunta_es": "¿Tiene líneas base de hardening para sus componentes?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-EM-A-3-1",
+      "pregunta": "Do you monitor and enforce conformity with hardening baselines?",
+      "pregunta_es": "¿Monitorea y hace cumplir esas líneas base?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-EM-B-1-1",
+      "pregunta": "Do you identify and patch vulnerable components?",
+      "pregunta_es": "¿Identifica y parchea los componentes vulnerables?",
+      "actual": 0, "fase1": 0, "fase2": 0.25, "objetivo": 0.25,
+      "justificacion_actual": "No se revisa si las dependencias tienen vulnerabilidades.",
+      "justificacion_objetivo": "Mejora colateral: las alertas de Dependabot (Fase 2) permiten detectar y actualizar dependencias vulnerables."
+    },
+    {
+      "id": "O-EM-B-2-1",
+      "pregunta": "Do you follow an established process for updating components of your technology stacks?",
+      "pregunta_es": "¿Sigue un proceso establecido para actualizar los componentes del stack?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-EM-B-3-1",
+      "pregunta": "Do you regularly evaluate components and review patch level status?",
+      "pregunta_es": "¿Evalúa con regularidad los componentes y su nivel de parches?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-OM-A-1-1",
+      "pregunta": "Do you protect and handle information according to protection requirements for data stored and processed on each application?",
+      "pregunta_es": "¿Protege la información según los requisitos de protección de los datos que guarda y procesa cada aplicación?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "Se sabe que los datos de salud son sensibles, pero no hay requisitos de protección definidos.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada). Por la LOPDP, es prioridad para el siguiente ciclo."
+    },
+    {
+      "id": "O-OM-A-2-1",
+      "pregunta": "Do you maintain a data catalog, including types, sensitivity levels, and processing and storage locations?",
+      "pregunta_es": "¿Mantiene un catálogo de datos con tipos, sensibilidad y lugares de procesamiento y almacenamiento?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-OM-A-3-1",
+      "pregunta": "Do you regularly review and update the data catalog and your data protection policies and procedures?",
+      "pregunta_es": "¿Revisa y actualiza con regularidad el catálogo de datos y las políticas de protección?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-OM-B-1-1",
+      "pregunta": "Do you identify and remove systems, applications, application dependencies, or services that are no longer used, have reached end of life, or are no longer actively developed or supported?",
+      "pregunta_es": "¿Identifica y retira sistemas, dependencias o servicios en desuso o sin soporte?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "El sistema es nuevo y no tiene componentes heredados.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-OM-B-2-1",
+      "pregunta": "Do you follow an established process for removing all associated resources, as part of decommissioning of unused systems, applications, application dependencies, or services?",
+      "pregunta_es": "¿Sigue un proceso establecido para retirar todos los recursos asociados al dar de baja un sistema?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    },
+    {
+      "id": "O-OM-B-3-1",
+      "pregunta": "Do you regularly evaluate the lifecycle state and support status of every software asset and underlying infrastructure component, and estimate their end of life?",
+      "pregunta_es": "¿Evalúa con regularidad el ciclo de vida y el soporte de cada activo de software e infraestructura?",
+      "actual": 0, "fase1": 0, "fase2": 0, "objetivo": 0,
+      "justificacion_actual": "No.",
+      "justificacion_objetivo": "Sin cambio en este ciclo (práctica no priorizada)."
+    }
+  ]
+}

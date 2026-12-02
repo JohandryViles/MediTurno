@@ -1,0 +1,710 @@
+{
+  "metadatos": {
+    "organizacion": "Clínica MediTurno (caso ficticio)",
+    "aplicacion": "MediTurno (agenda de citas web)",
+    "version_samm": "2.2 (OWASP SAMM Toolbox v2.2.0)",
+    "fecha_evaluacion": "2026-12-02",
+    "evaluador": "Johandry (OWASP SAMM y métricas)",
+    "participantes": [
+      "Alejo (CI/CD, Semgrep, Docker)",
+      "Andy (Shift-Left, pruebas de seguridad, lecciones aprendidas)",
+      "Elkin (capacitación)",
+      "Johandry (OWASP SAMM y métricas)"
+    ],
+    "alcance": "Una sola aplicación (MediTurno) y un solo equipo de desarrollo de cuatro personas.",
+    "escala": "Cada pregunta vale 0, 0.25, 0.5 o 1, como en la Toolbox oficial. Como el alcance es una sola aplicación, las opciones 'algunas / al menos la mitad / la mayoría de las aplicaciones' se interpretan como la cobertura de los cuatro módulos de MediTurno (registro e inicio de sesión, agenda, panel del médico y panel del administrador) o el grado de implementación de la actividad.",
+    "escenarios": {
+      "actual": "As-is: estado al iniciar el proyecto (semana 0)",
+      "fase1": "Fase 1: fundamentos Shift-Left (semanas 1 a 4)",
+      "fase2": "Fase 2: automatización y medición (semanas 5 a 8)",
+      "objetivo": "To-be: fin de la Fase 3, mejora continua (semanas 9 a 12)"
+    },
+    "practicas_priorizadas": [
+      "G-SM",
+      "G-EG",
+      "I-SB",
+      "I-DM",
+      "V-ST"
+    ]
+  },
+  "formula": "Stream = suma de las respuestas de los niveles 1 a 3; práctica = promedio de sus 2 streams; función = promedio de sus 3 prácticas; global = promedio de las 5 funciones. Escala de 0 a 3.",
+  "escenarios": [
+    "actual",
+    "fase1",
+    "fase2",
+    "objetivo"
+  ],
+  "global": {
+    "puntajes": {
+      "actual": 0.0333,
+      "fase1": 0.2417,
+      "fase2": 0.575,
+      "objetivo": 0.6917
+    },
+    "brecha": 0.6583
+  },
+  "funciones": [
+    {
+      "codigo": "G",
+      "nombre": "Governance",
+      "nombre_es": "Gobernanza",
+      "puntajes": {
+        "actual": 0.0417,
+        "fase1": 0.2917,
+        "fase2": 0.8333,
+        "objetivo": 1.0833
+      },
+      "brecha": 1.0417
+    },
+    {
+      "codigo": "D",
+      "nombre": "Design",
+      "nombre_es": "Diseño",
+      "puntajes": {
+        "actual": 0.0417,
+        "fase1": 0.1667,
+        "fase2": 0.1667,
+        "objetivo": 0.1667
+      },
+      "brecha": 0.125
+    },
+    {
+      "codigo": "I",
+      "nombre": "Implementation",
+      "nombre_es": "Implementación",
+      "puntajes": {
+        "actual": 0.0833,
+        "fase1": 0.4167,
+        "fase2": 1.0,
+        "objetivo": 1.2083
+      },
+      "brecha": 1.125
+    },
+    {
+      "codigo": "V",
+      "nombre": "Verification",
+      "nombre_es": "Verificación",
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.3333,
+        "fase2": 0.7917,
+        "objetivo": 0.9167
+      },
+      "brecha": 0.9167
+    },
+    {
+      "codigo": "O",
+      "nombre": "Operations",
+      "nombre_es": "Operaciones",
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.0,
+        "fase2": 0.0833,
+        "objetivo": 0.0833
+      },
+      "brecha": 0.0833
+    }
+  ],
+  "practicas": [
+    {
+      "codigo": "G-SM",
+      "funcion": "G",
+      "nombre": "Strategy & Metrics",
+      "nombre_es": "Estrategia y métricas",
+      "priorizada": true,
+      "puntajes": {
+        "actual": 0.125,
+        "fase1": 0.25,
+        "fase2": 0.875,
+        "objetivo": 1.5
+      },
+      "brecha": 1.375,
+      "streams": [
+        {
+          "codigo": "G-SM-A",
+          "nombre": "Create and Promote",
+          "nombre_es": "Crear y promover",
+          "puntajes": {
+            "actual": 0.25,
+            "fase1": 0.5,
+            "fase2": 1.0,
+            "objetivo": 1.25
+          },
+          "brecha": 1.0
+        },
+        {
+          "codigo": "G-SM-B",
+          "nombre": "Measure and Improve",
+          "nombre_es": "Medir y mejorar",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.75,
+            "objetivo": 1.75
+          },
+          "brecha": 1.75
+        }
+      ]
+    },
+    {
+      "codigo": "G-PC",
+      "funcion": "G",
+      "nombre": "Policy & Compliance",
+      "nombre_es": "Políticas y cumplimiento",
+      "priorizada": false,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.125,
+        "fase2": 0.25,
+        "objetivo": 0.25
+      },
+      "brecha": 0.25,
+      "streams": [
+        {
+          "codigo": "G-PC-A",
+          "nombre": "Policy and Standards",
+          "nombre_es": "Políticas y estándares",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.25,
+            "fase2": 0.25,
+            "objetivo": 0.25
+          },
+          "brecha": 0.25
+        },
+        {
+          "codigo": "G-PC-B",
+          "nombre": "Compliance Management",
+          "nombre_es": "Gestión del cumplimiento",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.25,
+            "objetivo": 0.25
+          },
+          "brecha": 0.25
+        }
+      ]
+    },
+    {
+      "codigo": "G-EG",
+      "funcion": "G",
+      "nombre": "Education & Guidance",
+      "nombre_es": "Educación y orientación",
+      "priorizada": true,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.5,
+        "fase2": 1.375,
+        "objetivo": 1.5
+      },
+      "brecha": 1.5,
+      "streams": [
+        {
+          "codigo": "G-EG-A",
+          "nombre": "Training and Awareness",
+          "nombre_es": "Formación y concienciación",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.5,
+            "fase2": 1.5,
+            "objetivo": 1.75
+          },
+          "brecha": 1.75
+        },
+        {
+          "codigo": "G-EG-B",
+          "nombre": "Organization and Culture",
+          "nombre_es": "Organización y cultura",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.5,
+            "fase2": 1.25,
+            "objetivo": 1.25
+          },
+          "brecha": 1.25
+        }
+      ]
+    },
+    {
+      "codigo": "D-TA",
+      "funcion": "D",
+      "nombre": "Threat Assessment",
+      "nombre_es": "Evaluación de amenazas",
+      "priorizada": false,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.25,
+        "fase2": 0.25,
+        "objetivo": 0.25
+      },
+      "brecha": 0.25,
+      "streams": [
+        {
+          "codigo": "D-TA-A",
+          "nombre": "Application Risk Profile",
+          "nombre_es": "Perfil de riesgo de la aplicación",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.25,
+            "fase2": 0.25,
+            "objetivo": 0.25
+          },
+          "brecha": 0.25
+        },
+        {
+          "codigo": "D-TA-B",
+          "nombre": "Threat Modeling",
+          "nombre_es": "Modelado de amenazas",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.25,
+            "fase2": 0.25,
+            "objetivo": 0.25
+          },
+          "brecha": 0.25
+        }
+      ]
+    },
+    {
+      "codigo": "D-SR",
+      "funcion": "D",
+      "nombre": "Security Requirements",
+      "nombre_es": "Requisitos de seguridad",
+      "priorizada": false,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.125,
+        "fase2": 0.125,
+        "objetivo": 0.125
+      },
+      "brecha": 0.125,
+      "streams": [
+        {
+          "codigo": "D-SR-A",
+          "nombre": "Software Requirements",
+          "nombre_es": "Requisitos del software",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.25,
+            "fase2": 0.25,
+            "objetivo": 0.25
+          },
+          "brecha": 0.25
+        },
+        {
+          "codigo": "D-SR-B",
+          "nombre": "Supplier Security",
+          "nombre_es": "Seguridad de proveedores",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.0,
+            "objetivo": 0.0
+          },
+          "brecha": 0.0
+        }
+      ]
+    },
+    {
+      "codigo": "D-SA",
+      "funcion": "D",
+      "nombre": "Secure Architecture",
+      "nombre_es": "Arquitectura segura",
+      "priorizada": false,
+      "puntajes": {
+        "actual": 0.125,
+        "fase1": 0.125,
+        "fase2": 0.125,
+        "objetivo": 0.125
+      },
+      "brecha": 0.0,
+      "streams": [
+        {
+          "codigo": "D-SA-A",
+          "nombre": "Architecture Design",
+          "nombre_es": "Diseño de la arquitectura",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.0,
+            "objetivo": 0.0
+          },
+          "brecha": 0.0
+        },
+        {
+          "codigo": "D-SA-B",
+          "nombre": "Technology Management",
+          "nombre_es": "Gestión de tecnologías",
+          "puntajes": {
+            "actual": 0.25,
+            "fase1": 0.25,
+            "fase2": 0.25,
+            "objetivo": 0.25
+          },
+          "brecha": 0.0
+        }
+      ]
+    },
+    {
+      "codigo": "I-SB",
+      "funcion": "I",
+      "nombre": "Secure Build",
+      "nombre_es": "Construcción segura",
+      "priorizada": true,
+      "puntajes": {
+        "actual": 0.25,
+        "fase1": 0.875,
+        "fase2": 1.75,
+        "objetivo": 1.875
+      },
+      "brecha": 1.625,
+      "streams": [
+        {
+          "codigo": "I-SB-A",
+          "nombre": "Build Process",
+          "nombre_es": "Proceso de build",
+          "puntajes": {
+            "actual": 0.25,
+            "fase1": 1.5,
+            "fase2": 3.0,
+            "objetivo": 3.0
+          },
+          "brecha": 2.75
+        },
+        {
+          "codigo": "I-SB-B",
+          "nombre": "Software Dependencies",
+          "nombre_es": "Dependencias de software",
+          "puntajes": {
+            "actual": 0.25,
+            "fase1": 0.25,
+            "fase2": 0.5,
+            "objetivo": 0.75
+          },
+          "brecha": 0.5
+        }
+      ]
+    },
+    {
+      "codigo": "I-SD",
+      "funcion": "I",
+      "nombre": "Secure Deployment",
+      "nombre_es": "Despliegue seguro",
+      "priorizada": false,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.125,
+        "fase2": 0.25,
+        "objetivo": 0.25
+      },
+      "brecha": 0.25,
+      "streams": [
+        {
+          "codigo": "I-SD-A",
+          "nombre": "Deployment Process",
+          "nombre_es": "Proceso de despliegue",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.25,
+            "objetivo": 0.25
+          },
+          "brecha": 0.25
+        },
+        {
+          "codigo": "I-SD-B",
+          "nombre": "Secret Management",
+          "nombre_es": "Gestión de secretos",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.25,
+            "fase2": 0.25,
+            "objetivo": 0.25
+          },
+          "brecha": 0.25
+        }
+      ]
+    },
+    {
+      "codigo": "I-DM",
+      "funcion": "I",
+      "nombre": "Defect Management",
+      "nombre_es": "Gestión de defectos",
+      "priorizada": true,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.25,
+        "fase2": 1.0,
+        "objetivo": 1.5
+      },
+      "brecha": 1.5,
+      "streams": [
+        {
+          "codigo": "I-DM-A",
+          "nombre": "Defect Tracking",
+          "nombre_es": "Seguimiento de defectos",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.5,
+            "fase2": 1.5,
+            "objetivo": 1.75
+          },
+          "brecha": 1.75
+        },
+        {
+          "codigo": "I-DM-B",
+          "nombre": "Metrics and Feedback",
+          "nombre_es": "Métricas y retroalimentación",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.5,
+            "objetivo": 1.25
+          },
+          "brecha": 1.25
+        }
+      ]
+    },
+    {
+      "codigo": "V-AA",
+      "funcion": "V",
+      "nombre": "Architecture Assessment",
+      "nombre_es": "Evaluación de la arquitectura",
+      "priorizada": false,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.0,
+        "fase2": 0.0,
+        "objetivo": 0.0
+      },
+      "brecha": 0.0,
+      "streams": [
+        {
+          "codigo": "V-AA-A",
+          "nombre": "Architecture Validation",
+          "nombre_es": "Validación de la arquitectura",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.0,
+            "objetivo": 0.0
+          },
+          "brecha": 0.0
+        },
+        {
+          "codigo": "V-AA-B",
+          "nombre": "Architecture Mitigation",
+          "nombre_es": "Mitigación en la arquitectura",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.0,
+            "objetivo": 0.0
+          },
+          "brecha": 0.0
+        }
+      ]
+    },
+    {
+      "codigo": "V-RT",
+      "funcion": "V",
+      "nombre": "Requirements-driven Testing",
+      "nombre_es": "Pruebas guiadas por requisitos",
+      "priorizada": false,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.375,
+        "fase2": 0.75,
+        "objetivo": 1.0
+      },
+      "brecha": 1.0,
+      "streams": [
+        {
+          "codigo": "V-RT-A",
+          "nombre": "Control Verification",
+          "nombre_es": "Verificación de controles",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.5,
+            "fase2": 1.25,
+            "objetivo": 1.75
+          },
+          "brecha": 1.75
+        },
+        {
+          "codigo": "V-RT-B",
+          "nombre": "Misuse/Abuse Testing",
+          "nombre_es": "Pruebas de abuso",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.25,
+            "fase2": 0.25,
+            "objetivo": 0.25
+          },
+          "brecha": 0.25
+        }
+      ]
+    },
+    {
+      "codigo": "V-ST",
+      "funcion": "V",
+      "nombre": "Security Testing",
+      "nombre_es": "Pruebas de seguridad",
+      "priorizada": true,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.625,
+        "fase2": 1.625,
+        "objetivo": 1.75
+      },
+      "brecha": 1.75,
+      "streams": [
+        {
+          "codigo": "V-ST-A",
+          "nombre": "Scalable Baseline",
+          "nombre_es": "Línea base escalable",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 1.0,
+            "fase2": 2.5,
+            "objetivo": 2.5
+          },
+          "brecha": 2.5
+        },
+        {
+          "codigo": "V-ST-B",
+          "nombre": "Deep Understanding",
+          "nombre_es": "Comprensión profunda",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.25,
+            "fase2": 0.75,
+            "objetivo": 1.0
+          },
+          "brecha": 1.0
+        }
+      ]
+    },
+    {
+      "codigo": "O-IM",
+      "funcion": "O",
+      "nombre": "Incident Management",
+      "nombre_es": "Gestión de incidentes",
+      "priorizada": false,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.0,
+        "fase2": 0.0,
+        "objetivo": 0.0
+      },
+      "brecha": 0.0,
+      "streams": [
+        {
+          "codigo": "O-IM-A",
+          "nombre": "Incident Detection",
+          "nombre_es": "Detección de incidentes",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.0,
+            "objetivo": 0.0
+          },
+          "brecha": 0.0
+        },
+        {
+          "codigo": "O-IM-B",
+          "nombre": "Incident Response",
+          "nombre_es": "Respuesta a incidentes",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.0,
+            "objetivo": 0.0
+          },
+          "brecha": 0.0
+        }
+      ]
+    },
+    {
+      "codigo": "O-EM",
+      "funcion": "O",
+      "nombre": "Environment Management",
+      "nombre_es": "Gestión del entorno",
+      "priorizada": false,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.0,
+        "fase2": 0.25,
+        "objetivo": 0.25
+      },
+      "brecha": 0.25,
+      "streams": [
+        {
+          "codigo": "O-EM-A",
+          "nombre": "Configuration Hardening",
+          "nombre_es": "Endurecimiento de la configuración",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.25,
+            "objetivo": 0.25
+          },
+          "brecha": 0.25
+        },
+        {
+          "codigo": "O-EM-B",
+          "nombre": "Patching and Updating",
+          "nombre_es": "Parches y actualizaciones",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.25,
+            "objetivo": 0.25
+          },
+          "brecha": 0.25
+        }
+      ]
+    },
+    {
+      "codigo": "O-OM",
+      "funcion": "O",
+      "nombre": "Operational Management",
+      "nombre_es": "Gestión operativa",
+      "priorizada": false,
+      "puntajes": {
+        "actual": 0.0,
+        "fase1": 0.0,
+        "fase2": 0.0,
+        "objetivo": 0.0
+      },
+      "brecha": 0.0,
+      "streams": [
+        {
+          "codigo": "O-OM-A",
+          "nombre": "Data Protection",
+          "nombre_es": "Protección de datos",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.0,
+            "objetivo": 0.0
+          },
+          "brecha": 0.0
+        },
+        {
+          "codigo": "O-OM-B",
+          "nombre": "System Decommissioning / Legacy Management",
+          "nombre_es": "Retiro de sistemas y legado",
+          "puntajes": {
+            "actual": 0.0,
+            "fase1": 0.0,
+            "fase2": 0.0,
+            "objetivo": 0.0
+          },
+          "brecha": 0.0
+        }
+      ]
+    }
+  ]
+}

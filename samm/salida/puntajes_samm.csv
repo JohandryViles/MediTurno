@@ -1,0 +1,52 @@
+nivel,codigo,nombre,nombre_es,actual,fase1,fase2,objetivo,brecha
+global,GLOBAL,Global,Global,0.0333,0.2417,0.575,0.6917,0.6583
+funcion,G,Governance,Gobernanza,0.0417,0.2917,0.8333,1.0833,1.0417
+funcion,D,Design,Diseño,0.0417,0.1667,0.1667,0.1667,0.125
+funcion,I,Implementation,Implementación,0.0833,0.4167,1.0,1.2083,1.125
+funcion,V,Verification,Verificación,0.0,0.3333,0.7917,0.9167,0.9167
+funcion,O,Operations,Operaciones,0.0,0.0,0.0833,0.0833,0.0833
+practica,G-SM,Strategy & Metrics,Estrategia y métricas,0.125,0.25,0.875,1.5,1.375
+stream,G-SM-A,Create and Promote,Crear y promover,0.25,0.5,1.0,1.25,1.0
+stream,G-SM-B,Measure and Improve,Medir y mejorar,0.0,0.0,0.75,1.75,1.75
+practica,G-PC,Policy & Compliance,Políticas y cumplimiento,0.0,0.125,0.25,0.25,0.25
+stream,G-PC-A,Policy and Standards,Políticas y estándares,0.0,0.25,0.25,0.25,0.25
+stream,G-PC-B,Compliance Management,Gestión del cumplimiento,0.0,0.0,0.25,0.25,0.25
+practica,G-EG,Education & Guidance,Educación y orientación,0.0,0.5,1.375,1.5,1.5
+stream,G-EG-A,Training and Awareness,Formación y concienciación,0.0,0.5,1.5,1.75,1.75
+stream,G-EG-B,Organization and Culture,Organización y cultura,0.0,0.5,1.25,1.25,1.25
+practica,D-TA,Threat Assessment,Evaluación de amenazas,0.0,0.25,0.25,0.25,0.25
+stream,D-TA-A,Application Risk Profile,Perfil de riesgo de la aplicación,0.0,0.25,0.25,0.25,0.25
+stream,D-TA-B,Threat Modeling,Modelado de amenazas,0.0,0.25,0.25,0.25,0.25
+practica,D-SR,Security Requirements,Requisitos de seguridad,0.0,0.125,0.125,0.125,0.125
+stream,D-SR-A,Software Requirements,Requisitos del software,0.0,0.25,0.25,0.25,0.25
+stream,D-SR-B,Supplier Security,Seguridad de proveedores,0.0,0.0,0.0,0.0,0.0
+practica,D-SA,Secure Architecture,Arquitectura segura,0.125,0.125,0.125,0.125,0.0
+stream,D-SA-A,Architecture Design,Diseño de la arquitectura,0.0,0.0,0.0,0.0,0.0
+stream,D-SA-B,Technology Management,Gestión de tecnologías,0.25,0.25,0.25,0.25,0.0
+practica,I-SB,Secure Build,Construcción segura,0.25,0.875,1.75,1.875,1.625
+stream,I-SB-A,Build Process,Proceso de build,0.25,1.5,3.0,3.0,2.75
+stream,I-SB-B,Software Dependencies,Dependencias de software,0.25,0.25,0.5,0.75,0.5
+practica,I-SD,Secure Deployment,Despliegue seguro,0.0,0.125,0.25,0.25,0.25
+stream,I-SD-A,Deployment Process,Proceso de despliegue,0.0,0.0,0.25,0.25,0.25
+stream,I-SD-B,Secret Management,Gestión de secretos,0.0,0.25,0.25,0.25,0.25
+practica,I-DM,Defect Management,Gestión de defectos,0.0,0.25,1.0,1.5,1.5
+stream,I-DM-A,Defect Tracking,Seguimiento de defectos,0.0,0.5,1.5,1.75,1.75
+stream,I-DM-B,Metrics and Feedback,Métricas y retroalimentación,0.0,0.0,0.5,1.25,1.25
+practica,V-AA,Architecture Assessment,Evaluación de la arquitectura,0.0,0.0,0.0,0.0,0.0
+stream,V-AA-A,Architecture Validation,Validación de la arquitectura,0.0,0.0,0.0,0.0,0.0
+stream,V-AA-B,Architecture Mitigation,Mitigación en la arquitectura,0.0,0.0,0.0,0.0,0.0
+practica,V-RT,Requirements-driven Testing,Pruebas guiadas por requisitos,0.0,0.375,0.75,1.0,1.0
+stream,V-RT-A,Control Verification,Verificación de controles,0.0,0.5,1.25,1.75,1.75
+stream,V-RT-B,Misuse/Abuse Testing,Pruebas de abuso,0.0,0.25,0.25,0.25,0.25
+practica,V-ST,Security Testing,Pruebas de seguridad,0.0,0.625,1.625,1.75,1.75
+stream,V-ST-A,Scalable Baseline,Línea base escalable,0.0,1.0,2.5,2.5,2.5
+stream,V-ST-B,Deep Understanding,Comprensión profunda,0.0,0.25,0.75,1.0,1.0
+practica,O-IM,Incident Management,Gestión de incidentes,0.0,0.0,0.0,0.0,0.0
+stream,O-IM-A,Incident Detection,Detección de incidentes,0.0,0.0,0.0,0.0,0.0
+stream,O-IM-B,Incident Response,Respuesta a incidentes,0.0,0.0,0.0,0.0,0.0
+practica,O-EM,Environment Management,Gestión del entorno,0.0,0.0,0.25,0.25,0.25
+stream,O-EM-A,Configuration Hardening,Endurecimiento de la configuración,0.0,0.0,0.25,0.25,0.25
+stream,O-EM-B,Patching and Updating,Parches y actualizaciones,0.0,0.0,0.25,0.25,0.25
+practica,O-OM,Operational Management,Gestión operativa,0.0,0.0,0.0,0.0,0.0
+stream,O-OM-A,Data Protection,Protección de datos,0.0,0.0,0.0,0.0,0.0
+stream,O-OM-B,System Decommissioning / Legacy Management,Retiro de sistemas y legado,0.0,0.0,0.0,0.0,0.0

@@ -1,0 +1,244 @@
+[
+  {
+    "id": "P01",
+    "pregunta": "?C?mo se evitan inyecciones SQL en SQLite?",
+    "opciones": [
+      "Concatenar cadenas",
+      "Usar par?metros en execute",
+      "Ocultar errores"
+    ],
+    "correcta": 1,
+    "modulo": "sql"
+  },
+  {
+    "id": "P02",
+    "pregunta": "?Qu? hace peligrosa la interpolaci?n SQL?",
+    "opciones": [
+      "Los datos pueden alterar la consulta",
+      "Siempre ralentiza SQLite",
+      "Impide usar ?ndices"
+    ],
+    "correcta": 0,
+    "modulo": "sql"
+  },
+  {
+    "id": "P03",
+    "pregunta": "?Qu? protege frente a XSS en HTML?",
+    "opciones": [
+      "Escapar seg?n el contexto",
+      "Convertir a may?sculas",
+      "Ocultar el campo"
+    ],
+    "correcta": 0,
+    "modulo": "xss"
+  },
+  {
+    "id": "P04",
+    "pregunta": "?Qu? pr?ctica anula el autoescape de Jinja?",
+    "opciones": [
+      "Marcar entrada no confiable como segura",
+      "Usar plantillas",
+      "Pasar variables a la plantilla"
+    ],
+    "correcta": 0,
+    "modulo": "xss"
+  },
+  {
+    "id": "P05",
+    "pregunta": "?C?mo guardar contrase?as?",
+    "opciones": [
+      "Texto plano",
+      "Hash lento de contrase?as con sal",
+      "SHA-256 sin sal"
+    ],
+    "correcta": 1,
+    "modulo": "passwords"
+  },
+  {
+    "id": "P06",
+    "pregunta": "?C?mo comprobar una contrase?a?",
+    "opciones": [
+      "Compararla con el hash usando una funci?n de verificaci?n",
+      "Descifrar el hash",
+      "Buscarla en los logs"
+    ],
+    "correcta": 0,
+    "modulo": "passwords"
+  },
+  {
+    "id": "P07",
+    "pregunta": "?Qu? es IDOR?",
+    "opciones": [
+      "Acceso a un objeto sin verificar autorizaci?n",
+      "Un error de sintaxis",
+      "Una ca?da de red"
+    ],
+    "correcta": 0,
+    "modulo": "acceso"
+  },
+  {
+    "id": "P08",
+    "pregunta": "?D?nde se valida que un paciente sea due?o de una cita?",
+    "opciones": [
+      "Solo en la interfaz",
+      "En el servidor para cada acceso",
+      "En CSS"
+    ],
+    "correcta": 1,
+    "modulo": "acceso"
+  },
+  {
+    "id": "P09",
+    "pregunta": "?Qu? hacer ante un secreto comprometido?",
+    "opciones": [
+      "Revocarlo o rotarlo y reportarlo",
+      "Solo borrar el archivo",
+      "Ponerlo en el README"
+    ],
+    "correcta": 0,
+    "modulo": "secretos"
+  },
+  {
+    "id": "P10",
+    "pregunta": "?D?nde deben guardarse los secretos?",
+    "opciones": [
+      "En repositorio p?blico",
+      "En configuraci?n o gestor de secretos",
+      "En comentarios del c?digo"
+    ],
+    "correcta": 1,
+    "modulo": "secretos"
+  },
+  {
+    "id": "P11",
+    "pregunta": "?Qu? significa m?nimo privilegio en CI?",
+    "opciones": [
+      "Dar todos los permisos",
+      "Conceder solo los permisos necesarios",
+      "No revisar permisos"
+    ],
+    "correcta": 1,
+    "modulo": "pipeline"
+  },
+  {
+    "id": "P12",
+    "pregunta": "?Para qu? sirve Semgrep?",
+    "opciones": [
+      "Detectar patrones en c?digo",
+      "Cifrar la base de datos",
+      "Crear contrase?as"
+    ],
+    "correcta": 0,
+    "modulo": "pipeline"
+  },
+  {
+    "id": "P13",
+    "pregunta": "?Qu? contiene SARIF?",
+    "opciones": [
+      "Resultados estructurados de an?lisis",
+      "Contrase?as cifradas",
+      "Copias de seguridad"
+    ],
+    "correcta": 0,
+    "modulo": "pipeline"
+  },
+  {
+    "id": "P14",
+    "pregunta": "?C?mo tratar un hallazgo de una herramienta?",
+    "opciones": [
+      "Revisar contexto y validar",
+      "Ignorarlo siempre",
+      "Asumir que siempre es explotable"
+    ],
+    "correcta": 0,
+    "modulo": "pipeline"
+  },
+  {
+    "id": "P15",
+    "pregunta": "?Qu? debe incluir un requisito de seguridad?",
+    "opciones": [
+      "Criterios verificables",
+      "Solo una intenci?n general",
+      "Una contrase?a compartida"
+    ],
+    "correcta": 0,
+    "modulo": "requisitos"
+  },
+  {
+    "id": "P16",
+    "pregunta": "?Qu? debe hacer QA ante un control de acceso?",
+    "opciones": [
+      "Probar casos permitidos y denegados",
+      "Probar solo el caso feliz",
+      "Confiar solo en la interfaz"
+    ],
+    "correcta": 0,
+    "modulo": "acceso"
+  },
+  {
+    "id": "P17",
+    "pregunta": "?Qu? datos no deben incluirse en logs?",
+    "opciones": [
+      "Contrase?as y datos sensibles innecesarios",
+      "El identificador del evento",
+      "La fecha"
+    ],
+    "correcta": 0,
+    "modulo": "datos"
+  },
+  {
+    "id": "P18",
+    "pregunta": "?Qu? protege una sesi?n web?",
+    "opciones": [
+      "Cookies seguras y expiraci?n adecuada",
+      "Una sesi?n indefinida",
+      "Credenciales en URL"
+    ],
+    "correcta": 0,
+    "modulo": "sesiones"
+  },
+  {
+    "id": "P19",
+    "pregunta": "?Qu? aporta una revisi?n de seguridad en PR?",
+    "opciones": [
+      "Detectar defectos antes de integrar",
+      "Eliminar toda posibilidad de incidentes",
+      "Reemplazar todas las pruebas"
+    ],
+    "correcta": 0,
+    "modulo": "cultura"
+  },
+  {
+    "id": "P20",
+    "pregunta": "?Qu? hace un Security Champion?",
+    "opciones": [
+      "Facilita pr?cticas y aprendizaje de seguridad en el equipo",
+      "Asume toda la seguridad en solitario",
+      "Aprueba autom?ticamente cada PR"
+    ],
+    "correcta": 0,
+    "modulo": "cultura"
+  },
+  {
+    "id": "P21",
+    "pregunta": "?Cu?l es un caso de abuso de agenda?",
+    "opciones": [
+      "Paciente intenta ver la cita de otra persona",
+      "Paciente ve su propia cita",
+      "M?dico consulta su horario autorizado"
+    ],
+    "correcta": 0,
+    "modulo": "acceso"
+  },
+  {
+    "id": "P22",
+    "pregunta": "?Para qu? se usan dependencias actualizadas?",
+    "opciones": [
+      "Reducir exposici?n a vulnerabilidades conocidas",
+      "Garantizar seguridad absoluta",
+      "Evitar escribir pruebas"
+    ],
+    "correcta": 0,
+    "modulo": "dependencias"
+  }
+]

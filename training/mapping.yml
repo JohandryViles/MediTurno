@@ -1,0 +1,12 @@
+# El identificador exacto de regla prevalece sobre el CWE.
+reglas: {}
+cwes:
+  CWE-89: {modulo: sql, titulo: Consultas SQL parametrizadas}
+  CWE-79: {modulo: xss, titulo: Salida HTML y prevenci?n de XSS}
+  CWE-78: {modulo: comandos, titulo: Ejecuci?n segura de comandos}
+  CWE-22: {modulo: rutas, titulo: Validaci?n de rutas}
+  CWE-798: {modulo: secretos, titulo: Gesti?n de secretos}
+  CWE-259: {modulo: passwords, titulo: Almacenamiento seguro de contrase?as}
+  CWE-256: {modulo: passwords, titulo: Almacenamiento seguro de contrase?as}
+  CWE-327: {modulo: criptografia, titulo: Criptograf?a segura}
+  CWE-639: {modulo: acceso, titulo: Autorizaci?n por objeto}

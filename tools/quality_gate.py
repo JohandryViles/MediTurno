@@ -15,6 +15,18 @@ def severity(result: dict, rules: dict) -> tuple[str, float]:
     except (TypeError, ValueError):
         score = 0.0
     level = result.get("level", "warning").lower()
+    declared = (
+        props.get("severity")
+        or props.get("problem.severity")
+        or rule.get("defaultConfiguration", {}).get("level")
+        or ""
+    )
+    if str(declared).lower() in {"error", "high", "critical"}:
+        level = "error"
+    if str(result.get("ruleId", "")).startswith("mediturno."):
+        # Las reglas propias están declaradas como ERROR; conservar su política
+        # de bloqueo incluso si el conversor SARIF no copia ese campo al result.
+        level = "error"
     return level, score
 
 

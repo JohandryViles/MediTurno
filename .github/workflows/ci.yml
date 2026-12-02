@@ -52,7 +52,7 @@ jobs:
       - run: semgrep --test semgrep-rules/
       - run: python tools/check_nosemgrep.py
       - name: Analizar código y guardar SARIF
-        run: semgrep scan --config semgrep-rules/ --config p/python --exclude semgrep-rules/unsafe-sql.py --sarif --output semgrep.sarif --metrics=off --error .
+        run: semgrep scan --config semgrep-rules/ --config p/python --exclude semgrep-rules/unsafe-sql.py --sarif --output semgrep.sarif --metrics=off .
       - name: Aplicar umbral del quality gate
         run: python tools/quality_gate.py semgrep.sarif
       - name: Publicar hallazgos en Security / Code scanning

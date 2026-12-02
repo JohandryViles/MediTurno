@@ -52,7 +52,7 @@ jobs:
       - run: semgrep --test semgrep-rules/
       - run: python tools/check_nosemgrep.py
       - name: Analizar código y guardar SARIF
-        run: semgrep scan --config semgrep-rules/ --config p/python --sarif --output semgrep.sarif --metrics=off .
+        run: semgrep scan --config semgrep-rules/ --config p/python --exclude semgrep-rules/unsafe-sql_test.py --sarif --output semgrep.sarif --metrics=off .
       - name: Aplicar umbral del quality gate
         run: python tools/quality_gate.py semgrep.sarif
       - name: Publicar hallazgos en Security / Code scanning
@@ -103,9 +103,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: semgrep scan --config semgrep-rules/ --config p/python --sarif --output semgrep.sarif --metrics=off .
+      - run: semgrep scan --config semgrep-rules/ --config p/python --exclude semgrep-rules/unsafe-sql_test.py --sarif --output semgrep.sarif --metrics=off .
       - name: Generar recomendaciones de Elkin
-        run: python training/recomendar.py semgrep.sarif --output recomendacion.md
+        shell: bash
+        run: |
+          if [ -f training/recomendar.py ]; then
+            python training/recomendar.py semgrep.sarif --salida recomendacion.md
+          else
+            printf '## Recomendador de capacitación\n\nEl módulo de Elkin todavía no está integrado en esta rama.\n' > recomendacion.md
+          fi
       - name: Comentar recomendaciones en el PR
         uses: peter-evans/create-or-update-comment@v4
         with:

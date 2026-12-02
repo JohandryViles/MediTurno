@@ -57,16 +57,18 @@ En GitHub: activar protección de rama (o ruleset) para `main`, exigir PR, al me
 
 La columna «Antes» corresponde al baseline de laboratorio intencionalmente vulnerable; «Después» corresponde a la rama `fix/alejo-secure-cicd`. Son defectos sembrados para el ejercicio, no incidentes reales. Actualizar el estado y la ruta concreta con el SARIF de la ejecución que se adjunte al informe.
 
-| Hallazgo | CWE | Severidad | Archivo | Antes | Después |
+| Regla / caso | CWE | Severidad | Archivo | Antes | Después |
 |---|---|---|---|---|---|
-| SQL construido con f-string | CWE-89 | Alta | `app/__init__.py` | Abierto; `mediturno.sqlite-fstring-query` | Corregido: consulta parametrizada |
-| HTML refleja búsqueda sin escape | CWE-79 | Alta | `app/__init__.py` | Abierto; salida HTML construida directamente | Corregido: autoescape de plantillas |
-| Clave de sesión literal en código | CWE-798 | Alta | `app/__init__.py` | Abierto; secreto de demo embebido | Corregido: secreto obligatorio por entorno |
-| Ruta de archivo controlada por usuario | CWE-22 | Alta | `app/__init__.py` | Abierto; recorrido de directorios posible | Corregido: resolución confinada a uploads |
-| Contraseña con MD5 | CWE-327 | Alta | `app/__init__.py` | Abierto; `mediturno.md5-password` | Corregido: scrypt con hash seguro |
-| URL de solicitud controlada por usuario | CWE-918 | Alta | `app/__init__.py` | Abierto; `mediturno.untrusted-requests-get` | Corregido: destino fijo/permitido |
-| Acceso a citas y paneles sin rol/propiedad | CWE- broken access control (CWE-862/CWE-639) | Alta | `app/__init__.py` | Abierto; IDOR y falta de autorización | Corregido: sesión, rol y propiedad comprobados |
-| Contraseña escrita en logs | CWE-532 | Alta | `app/__init__.py` | Abierto; el logger recibe la contraseña | Corregido: no se registran credenciales |
+| `mediturno.sqlite-fstring-query` | CWE-89 | Alta | `app/__init__.py` | Abierto; SQLi confirmada por `test_sqli_en_buscador` | Corregido; test pasa con consulta parametrizada |
+| `mediturno.reflected-html-concatenation` | CWE-79 | Alta | `app/__init__.py` | Abierto; HTML refleja búsqueda; `test_xss_reflejado_buscador` falla | Corregido; plantilla autoescapada y test pasa |
+| `CWE-798: revisión de secreto hardcodeado` | CWE-798 | Alta | `app/__init__.py` | Abierto; clave de sesión literal | Corregido; clave aleatoria desde configuración/entorno |
+| `CWE-22: revisión de recorrido de rutas` | CWE-22 | Alta | `app/__init__.py` | Abierto; nombre de archivo sin confinamiento | Corregido; ruta resuelta y confinada a `uploads` |
+| `mediturno.md5-password` | CWE-327 | Alta | `app/__init__.py` | Abierto; hash MD5 | Corregido; `scrypt` y migración del demo |
+| `mediturno.untrusted-requests-get` | CWE-918 | Alta | `app/__init__.py` | Abierto; URL externa suministrada por cliente | Corregido; sin fetch a URL controlada por cliente |
+| `test_idor_paciente_no_accede_cita_ajena` / `test_paciente_no_accede_panel_medico` | CWE-862 / CWE-639 | Alta | `app/__init__.py` | Abierto; tests fallan (HTTP 200) | Corregido; autorización por rol y propiedad, tests pasan |
+| `mediturno.credential-in-logs` | CWE-532 | Alta | `app/__init__.py` | Abierto; la contraseña aparecía en logs | Corregido; no se registran credenciales |
+
+**Resultado de la suite de abuso:** en el snapshot vulnerable, `pytest -q tests/security` dio 10 fallos; en `fix/alejo-secure-cicd`, los 10 casos pasan. El bloqueo de login está aislado por test para que no afecte a otros casos.
 
 Evidencia ejecutable de reglas: los casos `# ruleid:` y `# ok:` están en `semgrep-rules/unsafe-sql_test.py` y se validan con `semgrep --test semgrep-rules/`. El SARIF de CI proporciona regla, CWE, severidad y ubicación para sustituir las referencias de baseline por líneas exactas.
 

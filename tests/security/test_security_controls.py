@@ -10,9 +10,12 @@ from app import app as flask_app
 
 
 @pytest.fixture
-def client():
+def client(tmp_path):
     flask_app.config["TESTING"] = True
     flask_app.config["SECRET_KEY"] = "test-secret-key"
+    # Cada caso obtiene una BD limpia para que el bloqueo probado en un test
+    # no interfiera con autenticaciones de casos posteriores.
+    flask_app.config["DATABASE"] = tmp_path / "mediturno.sqlite3"
     with flask_app.test_client() as client:
         yield client
 

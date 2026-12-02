@@ -1,4 +1,5 @@
 import hashlib
+import logging
 import requests
 
 
@@ -9,7 +10,13 @@ def vulnerable(db, value, url):
     digest = hashlib.md5(value.encode()).hexdigest()
     # ruleid: mediturno.untrusted-requests-get
     requests.get(url)
-    return digest
+    # ruleid: mediturno.reflected-html-concatenation
+    return "<p>" + value
+
+
+def leaks(secret):
+    # ruleid: mediturno.credential-in-logs
+    logging.warning("password=%s", secret)
 
 
 def safe(db, value, url):
@@ -19,4 +26,8 @@ def safe(db, value, url):
     digest = hashlib.sha256(value.encode()).hexdigest()
     # ok: mediturno.untrusted-requests-get
     requests.get("https://example.org/preview")
-    return digest
+    # ok: mediturno.reflected-html-concatenation
+    safe_html = render_template("result.html", value=value)
+    # ok: mediturno.credential-in-logs
+    logging.warning("Authentication attempt rejected")
+    return digest, safe_html

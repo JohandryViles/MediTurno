@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Buscar</title>
+<h1>Resultados para {{ query }}</h1>
+<ul>{% for user in users %}<li>{{ user.email }}</li>{% endfor %}</ul>

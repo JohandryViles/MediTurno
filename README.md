@@ -46,14 +46,14 @@ MediTurno es una aplicación web ficticia para agendar citas en una clínica peq
 3. Inicia la aplicación:
 
    ```bash
-   python app.py
+   python -m flask --app app:app run
    ```
 
-Abre <http://127.0.0.1:5000/> en el navegador. La aplicación está en construcción; los módulos descritos todavía están pendientes de implementar.
+Abre <http://127.0.0.1:5000/> en el navegador. La rama `feature/alejo-secure-cicd` contiene un baseline vulnerable solo para la práctica; no debe desplegarse. Usa `fix/alejo-secure-cicd` para la versión corregida y la demostración de un quality gate aprobado.
 
-La conexión a SQLite está preparada en `app.py` y la base de datos se creará en `instance/` cuando se necesite. Para ejecutar las pruebas que agregue el equipo, usa `pytest`. Para analizar el código, usa `semgrep scan --config auto`.
+La aplicación Flask está en `app/` y crea la base SQLite en `instance/` al recibir la primera solicitud. `data/usuarios_demo.csv` contiene credenciales ficticias solo para desarrollo y pruebas; reemplázalas y usa `FLASK_SECRET_KEY` desde un gestor de secretos en cualquier entorno compartido. Para ejecutar la suite usa `pytest -q`; para validar las reglas propias, `semgrep --test semgrep-rules/`.
 
-Gitleaks se instala por separado; consulta sus [instrucciones oficiales de instalación](https://github.com/gitleaks/gitleaks#installing). Una vez instalado, puedes revisar los archivos con `gitleaks dir .`. GitHub Actions está disponible en GitHub; los flujos de automatización quedan pendientes para el equipo.
+Gitleaks se instala por separado; consulta sus [instrucciones oficiales de instalación](https://github.com/gitleaks/gitleaks#installing). Una vez instalado, puedes revisar los archivos con `gitleaks dir .`. El workflow `.github/workflows/ci.yml` ejecuta build, tests, Semgrep/SARIF, Gitleaks, revisión de dependencias y el job del recomendador de capacitación. El servidor debe tener el check `Quality gate requerido` configurado como obligatorio en `main`.
 
 ## Configuración de Seguridad Local (Pre-commit)
 

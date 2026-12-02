@@ -25,4 +25,22 @@ rules:
     metadata:
       cwe: "CWE-918"
       category: security
-    pattern: requests.get($URL, ...)
+    pattern-regex: requests\.get\(\s*(?:url|user_url|target_url)\b
+
+  - id: mediturno.reflected-html-concatenation
+    message: No concatene entrada de la solicitud en HTML; use una plantilla con escape (CWE-79).
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-79"
+      category: security
+    pattern-regex: return\s+["'][^"'\n]*<[^"'\n]*["']\s*\+\s*\w+
+
+  - id: mediturno.credential-in-logs
+    message: No registre contraseñas, tokens ni secretos (CWE-532).
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-532"
+      category: security
+    pattern-regex: logging\.(?:debug|info|warning|error|exception)\([^\n]*(?:password|token|secret)

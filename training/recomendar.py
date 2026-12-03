@@ -53,7 +53,7 @@ def generar(sarif, mapping):
                 desconocidos[rule_id] += 1
     lineas = ["## Recomendaciones de capacitación", "", f"Hallazgos analizados: {total}.", ""]
     if conteo:
-        lineas += ["### Módulos recomendados", ""]
+        lineas += ["### Módulos recomendados", "", "Actividades: `training/modulos.md`.", ""]
         for clave, n in sorted(conteo.items(), key=lambda item: (-item[1], item[0])):
             lineas.append(f"- **{modulos[clave]}** (`{clave}`): {n} hallazgo(s).")
         lineas += ["", "### Top 3 para el calendario", ""]

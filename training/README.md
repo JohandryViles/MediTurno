@@ -8,6 +8,8 @@ Instala las dependencias con `pip install -r requirements.txt`. Ejecuta `python 
 
 Cada carpeta de `katas/` explica cómo ejecutar su prueba intencionalmente fallida y cómo comprobar la solución. El nombre `checks.py` evita que pytest recoja automáticamente los ejercicios sin completar. Las pruebas de las herramientas se ejecutan con `python -m pytest training/tests`.
 
+Los demás temas del recomendador tienen actividades breves en [módulos de capacitación](modulos.md).
+
 ## Recomendaciones para Alejo
 
 Genera SARIF con Semgrep en el entorno compatible del pipeline, por ejemplo `semgrep scan --config auto --sarif --output semgrep.sarif .`, y ejecuta:

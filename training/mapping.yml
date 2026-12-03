@@ -1,5 +1,11 @@
 # El identificador exacto de regla prevalece sobre el CWE.
 reglas:
+  semgrep-rules.mediturno.sqlite-fstring-query: {modulo: sql, titulo: Consultas SQL parametrizadas}
+  python.flask.security.injection.tainted-sql-string.tainted-sql-string: {modulo: sql, titulo: Consultas SQL parametrizadas}
+  semgrep-rules.mediturno.md5-password: {modulo: passwords, titulo: Almacenamiento seguro de contraseñas}
+  semgrep-rules.mediturno.untrusted-requests-get: {modulo: ssrf, titulo: Prevención de SSRF}
+  semgrep-rules.mediturno.reflected-html-concatenation: {modulo: xss, titulo: Salida HTML y prevención de XSS}
+  semgrep-rules.mediturno.credential-in-logs: {modulo: logs, titulo: Datos sensibles en registros}
   mediturno.sqlite-fstring-query: {modulo: sql, titulo: Consultas SQL parametrizadas}
   mediturno.md5-password: {modulo: passwords, titulo: Almacenamiento seguro de contraseñas}
   mediturno.untrusted-requests-get: {modulo: ssrf, titulo: Prevención de SSRF}

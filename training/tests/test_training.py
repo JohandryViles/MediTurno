@@ -72,3 +72,16 @@ def test_sarif_invalido(tmp_path):
     proceso = subprocess.run([sys.executable, str(ROOT / "training/recomendar.py"), str(ruta)], capture_output=True, text=True)
     assert proceso.returncode == 1
     assert "Error:" in proceso.stderr
+
+
+def test_mapping_cubre_ids_observados_en_sarif_de_alejo():
+    mapping = yaml.safe_load((ROOT / "training/mapping.yml").read_text(encoding="utf-8"))
+    sarif = {"runs": [{"results": [
+        {"ruleId": "semgrep-rules.mediturno.md5-password"},
+        {"ruleId": "semgrep-rules.mediturno.sqlite-fstring-query"},
+        {"ruleId": "python.flask.security.injection.tainted-sql-string.tainted-sql-string"},
+    ]}]}
+    texto = generar(sarif, mapping)
+    assert "`passwords`): 1" in texto
+    assert "`sql`): 2" in texto
+    assert "Reglas sin correspondencia" not in texto

@@ -1,5 +1,10 @@
 # El identificador exacto de regla prevalece sobre el CWE.
-reglas: {}
+reglas:
+  mediturno.sqlite-fstring-query: {modulo: sql, titulo: Consultas SQL parametrizadas}
+  mediturno.md5-password: {modulo: passwords, titulo: Almacenamiento seguro de contraseñas}
+  mediturno.untrusted-requests-get: {modulo: ssrf, titulo: Prevención de SSRF}
+  mediturno.reflected-html-concatenation: {modulo: xss, titulo: Salida HTML y prevención de XSS}
+  mediturno.credential-in-logs: {modulo: logs, titulo: Datos sensibles en registros}
 cwes:
   CWE-89: {modulo: sql, titulo: Consultas SQL parametrizadas}
   CWE-79: {modulo: xss, titulo: Salida HTML y prevención de XSS}
@@ -10,3 +15,6 @@ cwes:
   CWE-256: {modulo: passwords, titulo: Almacenamiento seguro de contraseñas}
   CWE-327: {modulo: criptografia, titulo: Criptografía segura}
   CWE-639: {modulo: acceso, titulo: Autorización por objeto}
+  CWE-862: {modulo: acceso, titulo: Autorización por objeto}
+  CWE-918: {modulo: ssrf, titulo: Prevención de SSRF}
+  CWE-532: {modulo: logs, titulo: Datos sensibles en registros}

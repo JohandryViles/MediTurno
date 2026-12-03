@@ -3,6 +3,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 from training.quiz.app import mejora, registrar
 from training.recomendar import generar
 
@@ -48,6 +50,20 @@ def test_recomendador_cwe_regla_desconocido_y_empate():
 
 def test_sin_hallazgos():
     assert "No se encontraron hallazgos" in generar({"runs": []}, {})
+
+
+def test_mapping_cubre_reglas_del_pipeline_y_cwes():
+    mapping = yaml.safe_load((ROOT / "training/mapping.yml").read_text(encoding="utf-8"))
+    sarif = {"runs": [{"results": [
+        {"ruleId": "mediturno.md5-password"},
+        {"ruleId": "otra.ssrf", "properties": {"cwe": "CWE-918"}},
+        {"ruleId": "otra.log", "properties": {"cwe": "CWE-532"}},
+    ]}]}
+    texto = generar(sarif, mapping)
+    assert "`passwords`" in texto
+    assert "`ssrf`" in texto
+    assert "`logs`" in texto
+    assert "Reglas sin correspondencia" not in texto
 
 
 def test_sarif_invalido(tmp_path):

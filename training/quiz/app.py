@@ -1,4 +1,4 @@
-"""Evaluaci?n local antes y despu?s de la capacitaci?n."""
+"""Evaluación local antes y después de la capacitación."""
 import argparse
 import csv
 import json
@@ -24,7 +24,7 @@ def registrar(ruta, participante, fase, aciertos, total):
 
 
 def mejora(ruta):
-    """?ltimo intento de cada fase por participante; solo parejas completas."""
+    """último intento de cada fase por participante; solo parejas completas."""
     registros = {}
     with Path(ruta).open(encoding="utf-8", newline="") as archivo:
         for fila in csv.DictReader(archivo):
@@ -42,14 +42,14 @@ def main():
     args = parser.parse_args()
     if args.resumen:
         if not args.csv.exists():
-            print("Todav?a no hay resultados.")
+            print("Todavía no hay resultados.")
             return
         valor, n = mejora(args.csv)
         print(f"Mejora promedio: {valor:+.2f} puntos porcentuales ({n} participantes)." if n else "Sin participantes con ambas fases.")
         return
-    participante = input("Identificador an?nimo del participante: ").strip()
+    participante = input("Identificador anónimo del participante: ").strip()
     if not participante:
-        parser.error("el identificador no puede estar vac?o")
+        parser.error("el identificador no puede estar vacío")
     fase = input("Fase (previo/posterior): ").strip().lower()
     if fase not in ("previo", "posterior"):
         parser.error("la fase debe ser previo o posterior")
@@ -63,7 +63,7 @@ def main():
             respuesta = input("Respuesta: ").strip()
             if respuesta.isdigit() and 1 <= int(respuesta) <= len(pregunta["opciones"]):
                 break
-            print("Ingresa el n?mero de una opci?n v?lida.")
+            print("Ingresa el número de una opción válida.")
         aciertos += int(int(respuesta) - 1 == pregunta["correcta"])
     registrar(args.csv, participante, fase, aciertos, len(preguntas))
     print(f"Puntaje: {aciertos}/{len(preguntas)} ({aciertos * 100 / len(preguntas):.2f} %).")

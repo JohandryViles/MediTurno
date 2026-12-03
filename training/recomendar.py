@@ -10,7 +10,7 @@ import yaml
 
 
 def cwes(obj):
-    """Extrae CWEs de los metadatos, incluso etiquetas y taxonom?as SARIF."""
+    """Extrae CWEs de los metadatos, incluso etiquetas y taxonomías SARIF."""
     encontrados = set()
     if isinstance(obj, dict):
         for valor in obj.values():
@@ -51,18 +51,18 @@ def generar(sarif, mapping):
                 modulos[clave] = config["titulo"]
             else:
                 desconocidos[rule_id] += 1
-    lineas = ["## Recomendaciones de capacitaci?n", "", f"Hallazgos analizados: {total}.", ""]
+    lineas = ["## Recomendaciones de capacitación", "", f"Hallazgos analizados: {total}.", ""]
     if conteo:
-        lineas += ["### M?dulos recomendados", ""]
+        lineas += ["### Módulos recomendados", ""]
         for clave, n in sorted(conteo.items(), key=lambda item: (-item[1], item[0])):
             lineas.append(f"- **{modulos[clave]}** (`{clave}`): {n} hallazgo(s).")
         lineas += ["", "### Top 3 para el calendario", ""]
         for i, (clave, n) in enumerate(sorted(conteo.items(), key=lambda item: (-item[1], item[0]))[:3], 1):
-            lineas.append(f"{i}. {modulos[clave]} ? {n} hallazgo(s).")
+            lineas.append(f"{i}. {modulos[clave]} — {n} hallazgo(s).")
     elif not total:
-        lineas.append("No se encontraron hallazgos; no hay prioridades basadas en este an?lisis.")
+        lineas.append("No se encontraron hallazgos; no hay prioridades basadas en este análisis.")
     else:
-        lineas.append("No hay m?dulos asociados a los hallazgos; actualiza el mapeo.")
+        lineas.append("No hay módulos asociados a los hallazgos; actualiza el mapeo.")
     if desconocidos:
         lineas += ["", "### Reglas sin correspondencia", ""]
         for regla, n in sorted(desconocidos.items()):

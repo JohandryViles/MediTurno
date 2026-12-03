@@ -7,5 +7,5 @@ instance/
 *.sqlite3
 *.db
 
-# Resultados locales de evaluaci?n (no subir datos de participantes)
+# Resultados locales de evaluación (no subir datos de participantes)
 training/quiz/resultados.csv

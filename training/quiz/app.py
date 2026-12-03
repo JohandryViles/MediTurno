@@ -24,12 +24,15 @@ def registrar(ruta, participante, fase, aciertos, total):
 
 
 def mejora(ruta):
-    """último intento de cada fase por participante; solo parejas completas."""
+    """Empareja el último previo con posteriores registrados después de él."""
     registros = {}
     with Path(ruta).open(encoding="utf-8", newline="") as archivo:
         for fila in csv.DictReader(archivo):
-            if fila["fase"] in ("previo", "posterior"):
-                registros.setdefault(fila["participante"], {})[fila["fase"]] = float(fila["porcentaje"])
+            participante = fila["participante"]
+            if fila["fase"] == "previo":
+                registros[participante] = {"previo": float(fila["porcentaje"])}
+            elif fila["fase"] == "posterior" and participante in registros:
+                registros[participante]["posterior"] = float(fila["porcentaje"])
     diferencias = [f["posterior"] - f["previo"] for f in registros.values()
                    if "previo" in f and "posterior" in f]
     return (sum(diferencias) / len(diferencias), len(diferencias)) if diferencias else (None, 0)

@@ -25,6 +25,18 @@ def test_mejora_usa_parejas_y_ultimo_intento(tmp_path):
     assert mejora(ruta) == (50, 1)
 
 
+def test_mejora_no_combina_posterior_antiguo_con_nuevo_previo(tmp_path):
+    ruta = tmp_path / "resultados.csv"
+    registrar(ruta, "a", "posterior", 4, 4)
+    registrar(ruta, "a", "previo", 2, 4)
+    assert mejora(ruta) == (None, 0)
+    registrar(ruta, "a", "posterior", 4, 4)
+    registrar(ruta, "a", "previo", 3, 4)
+    assert mejora(ruta) == (None, 0)
+    registrar(ruta, "a", "posterior", 4, 4)
+    assert mejora(ruta) == (25, 1)
+
+
 def test_recomendador_cwe_regla_desconocido_y_empate():
     mapping = {"reglas": {"r1": {"modulo": "z", "titulo": "Z"}}, "cwes": {"CWE-89": {"modulo": "a", "titulo": "SQL"}}}
     sarif = {"runs": [{"tool": {"driver": {"rules": [{"id": "r2", "properties": {"tags": ["CWE-89: SQL"]}}]}}, "results": [{"ruleId": "r1"}, {"ruleId": "r2"}, {"ruleId": "sin-mapeo"}]}]}

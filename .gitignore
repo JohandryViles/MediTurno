@@ -6,3 +6,6 @@ __pycache__/
 instance/
 *.sqlite3
 *.db
+
+# Resultados locales de evaluación (no subir datos de participantes)
+training/quiz/resultados.csv

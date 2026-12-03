@@ -61,19 +61,21 @@ Estas metas son propuestas, no resultados. La frecuencia de hallazgos depende de
 
 ## Calendario semestral de microlecciones
 
-Una sesión de 20 minutos por mes, con ejemplo del caso, práctica breve y retroalimentación. **Prioridad basada en Semgrep pendiente:** aún no hay SARIF real disponible en el repositorio. El siguiente calendario es provisional, basado en riesgos del caso y las katas, no en un top de hallazgos medido.
+Una sesión de 20 minutos por mes, con ejemplo, práctica breve y retroalimentación. La priorización inicial usa el SARIF real de [la ejecución de Semgrep](https://github.com/JohandryViles/MediTurno/actions/runs/46998089462), del 2 de diciembre de 2026, en `feature/alejo-secure-cicd`, commit `cc136d12da35ee292f4246845019188309c7d8b7` (análisis Code Scanning 2302433993, Semgrep 1.188.0). Ese commit es un laboratorio intencionalmente vulnerable, no la versión de producción ni un escaneo del semestre completo.
 
-| Mes | Tema provisional | Actividad / evidencia |
+El SARIF contiene 28 resultados: para priorizar la aplicación se conservaron los 22 con alguna ubicación en `app/`, excluyendo cinco resultados de archivos de pruebas de reglas y uno de una herramienta auxiliar. El recomendador y el mapeo agruparon esos resultados así: SQL 6, criptografía 5, contraseñas 4, SSRF 3, XSS 3 y logs 1. El top 3 es **SQL, criptografía y contraseñas**. Son coincidencias de reglas, no vulnerabilidades independientes confirmadas: varias reglas detectan un mismo uso de MD5 y separan criptografía y contraseñas. La priorización debe revisarse con el Champion y con un análisis representativo del periodo.
+
+| Mes | Tema | Actividad / evidencia |
 |---|---|---|
 | 1 | SQL parametrizado | Kata SQL; verificar entrada maliciosa. |
-| 2 | XSS y salida segura | Kata XSS; revisar escape HTML. |
-| 3 | Contraseñas y secretos | Kata de contraseñas; identificar datos que no deben registrarse. |
-| 4 | Autorización por objeto | Diseñar prueba de acceso a cita ajena (LA-001). |
-| 5 | Lectura de Semgrep y SARIF | Clasificar hallazgos reales y revisar reglas sin mapeo. |
-| 6 | Revisión de PR y aprendizaje | Revisar indicadores, practicar con un PR y ajustar el semestre siguiente. |
+| 2 | Criptografía segura | Revisar usos de MD5 y seleccionar primitivas adecuadas para cada propósito. |
+| 3 | Contraseñas seguras | Kata de contraseñas; verificar sal y comprobación de claves. |
+| 4 | Prevención de SSRF | Examinar destinos permitidos y redirecciones. |
+| 5 | XSS y salida segura | Kata XSS; revisar escape HTML. |
+| 6 | Autorización y revisión | Diseñar prueba de acceso a cita ajena; revisar indicadores y ajustar el siguiente semestre. |
 
-Cuando exista SARIF real, ejecutar el recomendador sobre el periodo acordado, conservar fecha, configuración y alcance del análisis, y sustituir las prioridades provisionales de los primeros meses por el top 3 obtenido. Si hay menos de tres módulos con hallazgos, dejar constancia y completar los espacios con riesgos conocidos; si no hay hallazgos, no inventar un top.
+Para reproducir el cálculo, descargar el análisis 2302433993 desde la API de Code Scanning en formato SARIF, conservar únicamente resultados con una ubicación `app/` y ejecutar `python training/recomendar.py <archivo-filtrado.sarif>`. Mantener fecha, commit, alcance, configuración y mapeo junto al resultado. No compartir el SARIF si contiene información sensible. Repetir con un periodo representativo cuando se disponga de historial suficiente.
 
 ## Conclusiones
 
-MediTurno cuenta con una línea base SAMM que identifica la educación y orientación como área prioritaria, y con lecciones del caso que orientan los primeros ejercicios. El programa propuesto conecta el aprendizaje por rol con las prácticas de revisión y los resultados de Semgrep, y proporciona un mecanismo para medir conocimiento antes y después. La encuesta, la asistencia, la mejora de puntaje y los efectos en PR permanecen pendientes de recolección; por ello todavía no es posible afirmar que la formación haya reducido defectos o alcanzado sus metas. La siguiente acción es aplicar el diagnóstico, ejecutar el escaneo en un entorno compatible y actualizar las prioridades con evidencia real.
+MediTurno cuenta con una línea base SAMM que identifica la educación y orientación como área prioritaria, y con lecciones del caso que orientan los primeros ejercicios. El programa propuesto conecta el aprendizaje por rol con las prácticas de revisión y los resultados de Semgrep, y proporciona un mecanismo para medir conocimiento antes y después. La encuesta, la asistencia, la mejora de puntaje y los efectos en PR permanecen pendientes de recolección; por ello todavía no es posible afirmar que la formación haya reducido defectos o alcanzado sus metas. El calendario tiene una primera priorización basada en el escaneo real del laboratorio vulnerable; falta aplicar el diagnóstico y revisar esas prioridades con datos representativos del proyecto.
